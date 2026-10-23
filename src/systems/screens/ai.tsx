@@ -229,7 +229,7 @@ const FOCUS_RANK = [
   ['Initialize Flutter project structure', 'Mobile App v2 · due 2026-06-13', '98', '76% risk', '94 days overdue, high importance, stale for 100 days', 86],
 ];
 
-const CommandCentreScene: React.FC = () => (
+export const CommandCentreScene: React.FC = () => (
   <DevShell active="Overview">
     <div className="h-full flex flex-col gap-1.5 min-h-0">
       <div className="shrink-0">
@@ -395,7 +395,7 @@ const PROMPTS: [string, IconLike][] = [
   ['Explain my productivity patterns', BarChart3],
 ];
 
-const AssistantScene: React.FC = () => (
+export const AssistantScene: React.FC = () => (
   <DevShell active="AI Assistant" showTopBar={false}>
     <div className="h-full flex flex-col min-h-0 pt-2">
       <div className="shrink-0">
@@ -484,7 +484,7 @@ const BRANCHES = [
   ['main', 'b892d5cfd3d4'],
 ];
 
-const CodeOpsScene: React.FC = () => (
+export const CodeOpsScene: React.FC = () => (
   <DevShell active="Code Ops" showTopBar={false}>
     <div className="h-full flex flex-col gap-1.5 min-h-0 pt-2">
       <div className="shrink-0">
@@ -714,7 +714,7 @@ const SUMMARY_TILES: { label: string; value: string; sub: string; tone: string; 
   { label: 'ALL PROJECTS', value: '4', sub: 'Across all statuses', tone: 'text-slate-800', icon: Layers },
 ];
 
-const AnalyticsScene: React.FC = () => (
+export const AnalyticsScene: React.FC = () => (
   <DevShell active="Analytics" showTopBar={false}>
     <div className="h-full flex flex-col gap-1.5 min-h-0 pt-2">
       {/* Trend */}

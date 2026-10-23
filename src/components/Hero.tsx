@@ -15,27 +15,27 @@ export const Hero: React.FC<HeroProps> = ({ content, onOpenPlanner }) => {
   const [firstCard, secondCard] = content.floatingCards;
 
   return (
-    <section id="hero" aria-labelledby="hero-heading" className="relative overflow-hidden bg-white pt-28 md:pt-36">
-      {/* Soft colour wash behind the stage */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[38%] h-[60%]">
+    <section id="hero" aria-labelledby="hero-heading" className="relative flex min-h-[680px] items-center overflow-hidden bg-[#101010] pt-24 text-white md:min-h-screen md:pt-20">
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.7)),url('/hero-wide.jpg')] bg-cover bg-center" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[38%] h-[60%] opacity-0">
         <div className="absolute left-[12%] top-10 h-72 w-72 rounded-full bg-blue-400/25 blur-[110px]" />
         <div className="absolute right-[14%] top-24 h-72 w-72 rounded-full bg-violet-400/20 blur-[110px]" />
         <div className="absolute left-1/2 top-40 h-64 w-96 -translate-x-1/2 rounded-full bg-cyan-300/20 blur-[120px]" />
       </div>
 
-      <div className="relative mx-auto max-w-[980px] px-6 text-center">
+      <div className="relative z-10 mx-auto max-w-[1080px] px-6 text-center">
         <p className="animate-fade-up text-[15px] font-semibold md:text-[17px]">
           <span className="text-brand-gradient">{content.eyebrow}</span>
         </p>
 
         <h1
           id="hero-heading"
-          className="animate-fade-up mt-4 text-[44px] font-bold leading-[1.04] tracking-[-0.025em] text-neutral-950 [animation-delay:80ms] sm:text-[60px] md:text-[80px]"
+          className="animate-fade-up mt-4 text-[44px] font-bold leading-[1.04] tracking-[0.02em] text-white [animation-delay:80ms] sm:text-[60px] md:text-[80px]"
         >
           {content.title} <span className="text-brand-gradient">{content.highlight}</span>
         </h1>
 
-        <p className="animate-fade-up mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-neutral-600 [animation-delay:160ms] md:text-[21px]">
+        <p className="animate-fade-up mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-white/80 [animation-delay:160ms] md:text-[21px]">
           {content.description}
         </p>
 
@@ -53,7 +53,8 @@ export const Hero: React.FC<HeroProps> = ({ content, onOpenPlanner }) => {
         </div>
       </div>
 
-      <HeroStage firstCard={firstCard} secondCard={secondCard} />
+      <div className="relative z-10 mt-10 h-1" aria-hidden="true" />
+      <div className="hidden" aria-hidden="true"><HeroStage firstCard={firstCard} secondCard={secondCard} /></div>
     </section>
   );
 };

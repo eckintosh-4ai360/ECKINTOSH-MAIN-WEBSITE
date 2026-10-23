@@ -96,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => setSystemsOpen(false)}>
       <div
         className={`relative z-20 border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${
-          solid ? 'border-black/[0.08] bg-white/85' : 'border-transparent bg-white/60'
+          solid ? 'border-black/[0.08] bg-white/85' : 'border-transparent bg-black/10'
         }`}
       >
         <div className="mx-auto flex h-12 max-w-[1080px] items-center justify-between gap-4 px-4 sm:px-6">
@@ -127,8 +127,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={(event) => goTo(event, link.href)}
                     className={`px-3.5 py-3 text-[12.5px] transition-colors ${
                       active || (isSystems && systemsOpen)
-                        ? 'text-neutral-950'
-                        : 'text-neutral-600 hover:text-neutral-950'
+                        ? solid ? 'text-neutral-950' : 'text-white'
+                        : solid ? 'text-neutral-600 hover:text-neutral-950' : 'text-white/75 hover:text-white'
                     }`}
                     aria-current={active ? 'true' : undefined}
                   >
