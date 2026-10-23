@@ -32,6 +32,7 @@
     "tsx": "^4.23.12"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/vite": "4.1.17",
     "@types/node": "22.19.17",
     "@types/nodemailer": "^8.0.2",
