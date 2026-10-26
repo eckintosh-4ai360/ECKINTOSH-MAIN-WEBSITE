@@ -17,12 +17,14 @@ export const CTA: React.FC<CTAProps> = ({ content, onOpenPlanner }) => (
   <section
     id="contact"
     aria-labelledby="contact-heading"
-    className="relative isolate overflow-hidden bg-black py-28 text-white md:py-40"
+    className="relative isolate overflow-hidden bg-[#08111f] py-28 text-white md:py-40"
   >
-    {/* The brand wave, pushed back so the headline carries the section. */}
-    <div aria-hidden="true" className="absolute inset-0 -z-10">
-      <img src="/hero-wide.jpg" alt="" loading="lazy" decoding="async" className="hero-bg-drift h-full w-full object-cover opacity-60" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_45%,rgba(0,0,0,0.75),rgba(0,0,0,0.35)_70%,rgba(0,0,0,0.6))]" />
+    {/* Background gradient with subtle ambient brand glows */}
+    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-[#08111f] via-[#0b1526] to-[#040810]" />
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 h-[520px] w-[900px] max-w-[140vw] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.22),transparent_70%)] blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-20 right-1/4 h-[400px] w-[500px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(124,58,237,0.15),transparent_70%)] blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 bg-dots opacity-10 mask-fade-b" />
     </div>
 
     <Reveal className="mx-auto max-w-[880px] px-6 text-center">
