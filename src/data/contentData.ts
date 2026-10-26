@@ -104,19 +104,19 @@ export const TRUST_STATS = [
 
 export const SERVICES: Service[] = [
   {
-    id: "software-engineering",
-    title: "Software Engineering",
-    shortDesc: "Custom platforms built around your organization's workflows.",
-    fullDesc: "We engineer resilient, custom web applications and core management backbones designed specifically to fit your operational logic—eliminating manual bottlenecks and software mismatch.",
-    iconName: "Code2",
+    id: "web-experiences",
+    title: "Websites & Ecommerce",
+    shortDesc: "Fast, conversion-focused websites and ecommerce experiences built to help your brand sell online.",
+    fullDesc: "We create fast, polished websites and ecommerce experiences that make it easy for customers to discover your brand, browse your products, and buy with confidence.",
+    iconName: "Globe",
     features: [
-      "Custom Workflow Automation",
-      "Role-Based Access Control",
-      "Secure RESTful & GraphQL APIs",
-      "Database Optimization & Architecture"
+      "Conversion-Focused Website Design",
+      "Ecommerce Storefronts & Checkout",
+      "CMS & Product Management",
+      "Performance & Accessibility"
     ],
-    deliverables: ["Cloud Web Application", "Admin Dashboard", "REST API Documentation", "Source Code Ownership"],
-    idealFor: "Mid-to-large businesses needing tailormade internal systems."
+    deliverables: ["Marketing Website", "Ecommerce Storefront", "Content Management System", "Product Catalogue & Checkout"],
+    idealFor: "Businesses and brands that need a high-performing website or online store."
   },
   {
     id: "mobile-apps",
@@ -134,6 +134,21 @@ export const SERVICES: Service[] = [
     idealFor: "Consumer brands, logistics networks, and service platforms."
   },
   {
+    id: "seo",
+    title: "SEO&Growth",
+    shortDesc: "Relevant on-page and off-page SEO to help you achieve stronger rankings in search results.",
+    fullDesc: "We are a search engine optimization company specialising in relevant on-page and off-page SEO to help you achieve the desired rankings in search results.",
+    iconName: "TrendingUp",
+    features: [
+      "Technical & On-Page SEO",
+      "Keyword Research & Content Strategy",
+      "Off-Page SEO & Link Building",
+      "Ranking Performance Reporting"
+    ],
+    deliverables: ["SEO Audit & Ranking Roadmap", "On-Page Optimisation", "Off-Page SEO Campaign", "Monthly Ranking Reports"],
+    idealFor: "Businesses looking to improve their organic visibility and reach qualified search traffic."
+  },
+  {
     id: "business-systems",
     title: "Business Management Systems",
     shortDesc: "Digitize operations, automate workflows and centralize your data.",
@@ -147,21 +162,6 @@ export const SERVICES: Service[] = [
     ],
     deliverables: ["ERP/CRM System", "Custom Reporting Engine", "Staff Training Sessions"],
     idealFor: "Schools, healthcare clinics, utility providers, and corporate offices."
-  },
-  {
-    id: "web-experiences",
-    title: "Websites & Digital Experiences",
-    shortDesc: "Fast, responsive web experiences optimized for high conversion and modern brand positioning.",
-    fullDesc: "We build ultra-fast, visually striking web experiences that position your organization as an industry leader while driving measurable conversions.",
-    iconName: "Globe",
-    features: [
-      "Next-Gen Front-End Architecture",
-      "Search Engine Optimization (SEO)",
-      "Interactive Product Demos",
-      "CMS Integration"
-    ],
-    deliverables: ["Production Web Platform", "Content Management System", "SEO Strategy Setup"],
-    idealFor: "Corporate entities, institutions, and high-growth technology startups."
   }
 ];
 
@@ -1056,21 +1056,6 @@ export interface SectionHeaderContent {
   description: string;
 }
 
-export interface HeroDashboardTab {
-  id: string;
-  label: string;
-  iconName: string;
-  title: string;
-  subtitle: string;
-  badge: string;
-  badgeTone: 'green' | 'blue' | 'amber';
-  productId?: string;
-  stats: { iconName: string; label: string; value: string; suffix?: string }[];
-  note: string;
-  actionLabel?: string;
-  footerRight?: string;
-}
-
 export interface PlannerOption {
   title: string;
   desc: string;
@@ -1097,12 +1082,6 @@ export interface SiteContent {
     primaryCtaLabel: string;
     primaryCtaTopic: string;
     secondaryCtaLabel: string;
-    disciplinesLabel: string;
-    disciplines: { label: string; color: string }[];
-    dashboardWindowLabel: string;
-    dashboardStatusLabel: string;
-    dashboardTabs: HeroDashboardTab[];
-    floatingCards: { title: string; subtitle: string; iconName: string }[];
   };
   trustBar: SectionHeaderContent & {
     stats: typeof TRUST_STATS;
@@ -1215,70 +1194,6 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     primaryCtaLabel: 'Start a Project',
     primaryCtaTopic: 'Hero Primary Request',
     secondaryCtaLabel: 'Explore Our Work',
-    disciplinesLabel: 'Core Engineering Disciplines',
-    disciplines: [
-      { label: 'Software Development', color: 'bg-blue-400' },
-      { label: 'Mobile Apps', color: 'bg-indigo-400' },
-      { label: 'Business Systems', color: 'bg-emerald-400' },
-      { label: 'AI & Automation', color: 'bg-amber-400' },
-      { label: 'Commerce & POS', color: 'bg-rose-400' },
-    ],
-    dashboardWindowLabel: 'eckintosh-core-v2.6 // live production',
-    dashboardStatusLabel: 'Active Systems',
-    dashboardTabs: [
-      {
-        id: 'school',
-        label: 'School',
-        iconName: 'GraduationCap',
-        title: 'School Management System',
-        subtitle: 'Grace Academy Portal - Live Academic Term',
-        badge: '100% Operational',
-        badgeTone: 'green',
-        productId: 'school-management',
-        stats: [
-          { iconName: 'Users', label: 'Active Enrolled', value: '1,248', suffix: 'Students' },
-          { iconName: 'CalendarCheck', label: 'Attendance Rate', value: '98.4%' },
-        ],
-        note: 'GES terminal assessment and parent SMS gateway integrated',
-        actionLabel: 'Open System',
-      },
-      {
-        id: 'pos',
-        label: 'Retail POS',
-        iconName: 'ShoppingCart',
-        title: 'Inventory & Point of Sale',
-        subtitle: 'Multi-branch retail operations engine',
-        badge: 'Offline Ready',
-        badgeTone: 'amber',
-        productId: 'inventory-pos',
-        stats: [
-          { iconName: 'TrendingUp', label: 'Today Sales', value: 'GHS 18,420' },
-          { iconName: 'Boxes', label: 'Checkout Speed', value: '11s', suffix: 'avg' },
-        ],
-        note: 'Keeps selling through internet outages, then syncs automatically',
-        actionLabel: 'Open System',
-      },
-      {
-        id: 'ai',
-        label: 'AI Productivity',
-        iconName: 'Sparkles',
-        title: 'EckinDev AI Productivity Platform',
-        subtitle: 'Projects, sprints, code and standups in one workspace',
-        badge: 'AI Powered',
-        badgeTone: 'blue',
-        productId: 'ai-assistant',
-        stats: [
-          { iconName: 'Sparkles', label: 'Tasks Ranked by AI', value: 'Every day' },
-          { iconName: 'Cpu', label: 'Repositories Connected', value: 'Live' },
-        ],
-        note: 'The assistant prepares actions, but nothing saves without approval',
-        actionLabel: 'Open System',
-      },
-    ],
-    floatingCards: [
-      { title: '+38% Efficiency', subtitle: 'Operational improvement delivered', iconName: 'TrendingUp' },
-      { title: '8 Systems Live', subtitle: 'Built, shipped and maintained', iconName: 'TrendingUp' },
-    ],
   },
   trustBar: {
     eyebrow: 'Proven In Production',

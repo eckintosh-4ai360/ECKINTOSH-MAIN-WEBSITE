@@ -6,6 +6,106 @@ function isPlainObject(value: unknown): value is Plain {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+const LEGACY_DEFAULT_SERVICES = [
+  {
+    id: 'software-engineering',
+    title: 'Software Engineering',
+    shortDesc: "Custom platforms built around your organization's workflows.",
+    fullDesc:
+      'We engineer resilient, custom web applications and core management backbones designed specifically to fit your operational logic—eliminating manual bottlenecks and software mismatch.',
+    iconName: 'Code2',
+    features: [
+      'Custom Workflow Automation',
+      'Role-Based Access Control',
+      'Secure RESTful & GraphQL APIs',
+      'Database Optimization & Architecture',
+    ],
+    deliverables: ['Cloud Web Application', 'Admin Dashboard', 'REST API Documentation', 'Source Code Ownership'],
+    idealFor: 'Mid-to-large businesses needing tailormade internal systems.',
+  },
+  {
+    id: 'mobile-apps',
+    title: 'Mobile Applications',
+    shortDesc: 'Modern Android and iOS experiences designed around your customers.',
+    fullDesc:
+      'We craft fast, intuitive mobile apps using Flutter and native frameworks that deliver seamless user journeys, offline synchronization, and instant local mobile money integrations.',
+    iconName: 'Smartphone',
+    features: [
+      'Cross-Platform iOS & Android',
+      'Integrated Mobile Money (MTN, Telecel, AT)',
+      'Push Notifications & Offline Support',
+      'Biometric Authentication',
+    ],
+    deliverables: ['App Store & Play Store Submissions', 'Mobile App Source Code', 'Analytics Integration'],
+    idealFor: 'Consumer brands, logistics networks, and service platforms.',
+  },
+  {
+    id: 'business-systems',
+    title: 'Business Management Systems',
+    shortDesc: 'Digitize operations, automate workflows and centralize your data.',
+    fullDesc:
+      'Transition your business away from error-prone spreadsheets into a unified management hub that handles inventory, billing, staff activity, and operational reporting in real time.',
+    iconName: 'LayoutDashboard',
+    features: [
+      'Automated Invoicing & Billing',
+      'Real-Time Operational Analytics',
+      'Staff & Resource Scheduling',
+      'Centralized Audit Logs',
+    ],
+    deliverables: ['ERP/CRM System', 'Custom Reporting Engine', 'Staff Training Sessions'],
+    idealFor: 'Schools, healthcare clinics, utility providers, and corporate offices.',
+  },
+  {
+    id: 'web-experiences',
+    title: 'Websites & Digital Experiences',
+    shortDesc: 'Fast, responsive web experiences optimized for high conversion and modern brand positioning.',
+    fullDesc:
+      'We build ultra-fast, visually striking web experiences that position your organization as an industry leader while driving measurable conversions.',
+    iconName: 'Globe',
+    features: [
+      'Next-Gen Front-End Architecture',
+      'Search Engine Optimization (SEO)',
+      'Interactive Product Demos',
+      'CMS Integration',
+    ],
+    deliverables: ['Production Web Platform', 'Content Management System', 'SEO Strategy Setup'],
+    idealFor: 'Corporate entities, institutions, and high-growth technology startups.',
+  },
+] as const;
+
+function isEqual(left: unknown, right: unknown): boolean {
+  if (left === right) return true;
+  if (Array.isArray(left) && Array.isArray(right)) {
+    return left.length === right.length && left.every((item, index) => isEqual(item, right[index]));
+  }
+  if (isPlainObject(left) && isPlainObject(right)) {
+    const leftKeys = Object.keys(left);
+    const rightKeys = Object.keys(right);
+    return (
+      leftKeys.length === rightKeys.length &&
+      leftKeys.every((key) => Object.prototype.hasOwnProperty.call(right, key) && isEqual(left[key], right[key]))
+    );
+  }
+  return false;
+}
+
+/** Refresh only the exact old default list; edited service content is retained. */
+function hasLegacyDefaultServices(stored: Plain): boolean {
+  const services = stored.services;
+  return isPlainObject(services) && isEqual(services.items, LEGACY_DEFAULT_SERVICES);
+}
+
+/** Carry the immediately preceding default SEO label forward without touching edited lists. */
+function hasPreviousSeoServiceLabel(stored: Plain): boolean {
+  const services = stored.services;
+  if (!isPlainObject(services)) return false;
+
+  const previousDefaultServices = DEFAULT_SITE_CONTENT.services.items.map((service) =>
+    service.id === 'seo' ? { ...service, title: 'SEO' } : service
+  );
+  return isEqual(services.items, previousDefaultServices);
+}
+
 /**
  * Deep merge of stored content over the shipped defaults.
  *
@@ -37,8 +137,12 @@ function merge(base: unknown, override: unknown, keepStoredArrays: boolean): unk
 
 export function mergeSiteContent(stored: unknown): SiteContent {
   if (!isPlainObject(stored)) return DEFAULT_SITE_CONTENT;
+  const refreshDefaultServices = hasLegacyDefaultServices(stored) || hasPreviousSeoServiceLabel(stored);
   const keepStoredArrays = stored.contentVersion === CONTENT_VERSION;
   const merged = merge(DEFAULT_SITE_CONTENT, stored, keepStoredArrays) as SiteContent;
+  if (refreshDefaultServices) {
+    merged.services.items = DEFAULT_SITE_CONTENT.services.items;
+  }
   if (merged.products.eyebrow === 'Systems We Have Built') {
     merged.products.eyebrow = DEFAULT_SITE_CONTENT.products.eyebrow;
   }

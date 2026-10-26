@@ -11,19 +11,23 @@ interface PhotoProps {
 }
 
 /** A responsive photo served from `public/images` in two widths. */
-export const Photo: React.FC<PhotoProps> = ({ photo, sizes = '100vw', className = '', priority = false }) => (
-  <img
-    src={`${photo.base}-1600.webp`}
-    srcSet={`${photo.base}-800.webp 800w, ${photo.base}-1600.webp 1600w`}
-    sizes={sizes}
-    alt={photo.alt}
-    loading={priority ? 'eager' : 'lazy'}
-    fetchPriority={priority ? 'high' : undefined}
-    decoding="async"
-    className={`h-full w-full object-cover ${className}`}
-    style={photo.position ? { objectPosition: photo.position } : undefined}
-  />
-);
+export const Photo: React.FC<PhotoProps> = ({ photo, sizes = '100vw', className = '', priority = false }) => {
+  const format = photo.format ?? 'webp';
+
+  return (
+    <img
+      src={`${photo.base}-1600.${format}`}
+      srcSet={`${photo.base}-800.${format} 800w, ${photo.base}-1600.${format} 1600w`}
+      sizes={sizes}
+      alt={photo.alt}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      decoding="async"
+      className={`h-full w-full object-cover ${className}`}
+      style={photo.position ? { objectPosition: photo.position } : undefined}
+    />
+  );
+};
 
 interface BrowserFrameProps {
   shot: Screenshot;

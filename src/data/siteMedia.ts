@@ -12,12 +12,15 @@ export interface SitePhoto {
   alt: string;
   /** CSS object-position for the crop, e.g. "50% 30%". */
   position?: string;
+  /** WebP is the default; use JPEG when that is the supplied source format. */
+  format?: 'webp' | 'jpg';
 }
 
-const photo = (name: string, alt: string, position?: string): SitePhoto => ({
+const photo = (name: string, alt: string, position?: string, format?: SitePhoto['format']): SitePhoto => ({
   base: `/images/${name}`,
   alt,
   position,
+  format,
 });
 
 export const PHOTOS = {
@@ -28,6 +31,7 @@ export const PHOTOS = {
   business: photo('business', 'A business manager working from her laptop and notes in an office', '55% 40%'),
   mobileApp: photo('mobile-app', 'A hand holding a phone running a finance dashboard app', '45% 50%'),
   webDesign: photo('web-design', 'A design workstation showing website layouts on two screens', '40% 55%'),
+  ecommerce: photo('ecommerce', 'A customer shopping online with an ecommerce checkout on a laptop', '50% 50%', 'jpg'),
   coding: photo('coding', 'A developer writing code at a desktop monitor', '45% 55%'),
   pharmacy: photo('pharmacy', 'A pharmacist showing a customer a medicine box at the counter', '55% 40%'),
   classroom: photo('classroom', 'A student reading aloud in a busy classroom', '30% 40%'),
@@ -83,13 +87,12 @@ export const SYSTEM_MEDIA: Record<string, SystemMedia> = {
   'ai-assistant': { screenshot: SCREENSHOTS.commandCenter, tone: 'dark' },
 };
 
-/** Systems given a full-width tile, in order. The rest share a two-up grid. */
-export const FEATURED_SYSTEM_IDS = ['school-management', 'inventory-pos'];
-
 /** Keyed by service id. */
 export const SERVICE_PHOTOS: Record<string, SitePhoto> = {
+  'seo': PHOTOS.webDesign,
+  // Kept for customized legacy service content that has not been migrated.
   'software-engineering': PHOTOS.coding,
   'mobile-apps': PHOTOS.mobileApp,
   'business-systems': PHOTOS.business,
-  'web-experiences': PHOTOS.webDesign,
+  'web-experiences': PHOTOS.ecommerce,
 };
