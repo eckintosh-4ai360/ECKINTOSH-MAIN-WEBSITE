@@ -121,13 +121,13 @@ export function App() {
           onOpenPlanner={handleOpenPlanner}
         />
 
+        <WhatWeDo content={content.services} onOpenPlanner={handleOpenPlanner} />
+
         <SystemsIndex
           content={publicProductContent}
           onSelectProduct={setSelectedProduct}
           onOpenPlanner={handleOpenPlanner}
         />
-
-        <WhatWeDo content={content.services} onOpenPlanner={handleOpenPlanner} />
 
         <WhyUs content={content.whyUs} location={content.footer.locationLabel} />
 
