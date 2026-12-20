@@ -1190,10 +1190,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     title: 'Technology that makes',
     highlight: 'complexity simple.',
     description:
-      'We design and build intelligent software, digital platforms and management systems that help organizations operate smarter, serve customers better and grow with confidence.',
+      'Eckintosh builds custom software, mobile apps and business systems for teams in Ghana and beyond.',
     primaryCtaLabel: 'Start a Project',
     primaryCtaTopic: 'Hero Primary Request',
-    secondaryCtaLabel: 'Explore Our Work',
+    secondaryCtaLabel: 'Explore Systems',
   },
   trustBar: {
     eyebrow: 'Proven In Production',

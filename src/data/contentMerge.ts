@@ -143,6 +143,12 @@ export function mergeSiteContent(stored: unknown): SiteContent {
   if (refreshDefaultServices) {
     merged.services.items = DEFAULT_SITE_CONTENT.services.items;
   }
+  if (merged.hero.description === 'We design and build intelligent software, digital platforms and management systems that help organizations operate smarter, serve customers better and grow with confidence.') {
+    merged.hero.description = DEFAULT_SITE_CONTENT.hero.description;
+  }
+  if (merged.hero.secondaryCtaLabel === 'Explore Our Work') {
+    merged.hero.secondaryCtaLabel = DEFAULT_SITE_CONTENT.hero.secondaryCtaLabel;
+  }
   if (merged.products.eyebrow === 'Systems We Have Built') {
     merged.products.eyebrow = DEFAULT_SITE_CONTENT.products.eyebrow;
   }

@@ -1,0 +1,153 @@
+.hero {
+  padding-top: clamp(7rem, 13svh, 8.5rem);
+  padding-bottom: clamp(10.5rem, 14vw, 13rem);
+  background-color: white;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
+  pointer-events: none;
+  background: white url('/images/hero-waves.webp') center bottom no-repeat;
+  background-size: 100% min(100%, clamp(26rem, 52vw, 50rem));
+}
+
+.hero-heading {
+  font-size: clamp(2.5rem, 6.7vw, 4.5rem);
+  word-spacing: 0.016em;
+}
+
+.hero-highlight {
+  background: linear-gradient(102deg, #087af0 4%, #2d50fb 39%, #684bff 68%, #9148ec);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  min-height: 50px;
+  padding: 0.85em 1.55em;
+  border-radius: 999px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: box-shadow 200ms, background-color 200ms, translate 200ms;
+}
+
+.hero-primary {
+  background: linear-gradient(115deg, #1169fc, #3345ed);
+  color: white;
+  box-shadow: inset 0 1px 2px #ffffff63, 0 5px 18px -5px #1c4ffb66;
+}
+
+.hero-secondary {
+  color: #111b33;
+  background: #ffffffdb;
+  box-shadow: inset 0 0 0 1px #142a5726, 0 3px 8px #234a8c0a;
+}
+
+.hero-primary:hover {
+  box-shadow: inset 0 1px 2px #ffffff63, 0 9px 24px -5px #1c4ffb80;
+}
+
+.hero-secondary:hover {
+  background: white;
+  box-shadow: inset 0 0 0 1px #154aff55, 0 5px 14px #234a8c14;
+}
+
+.hero-action:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 4px;
+}
+
+/* A single small moving highlight keeps the wave artwork inexpensive to render. */
+.hero-glint {
+  position: absolute;
+  bottom: 12%;
+  left: 26%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 5px 2px #8dd9ff, 0 0 12px 4px #557bff99;
+  pointer-events: none;
+  animation: hero-glint-drift 10s ease-in-out infinite alternate;
+}
+
+.hero-glint[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@keyframes hero-glint-drift {
+  from { transform: translate3d(-15px, 7px, 0); opacity: 0.35; }
+  50% { opacity: 0.9; }
+  to { transform: translate3d(100px, -12px, 0); opacity: 0.45; }
+}
+
+.hero-motion-control {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffffd9;
+  color: #475569;
+  box-shadow: inset 0 0 0 1px #0f172a1a;
+  cursor: pointer;
+}
+
+.hero-motion-control:hover { background: white; color: #1d4ed8; }
+.hero-motion-control:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 3px; }
+
+@media (width < 640px) {
+  .hero {
+    padding-top: clamp(5.5rem, 11svh, 7rem);
+    padding-bottom: 9.5rem;
+  }
+
+  .hero::before {
+    background-image: url('/images/hero-waves-mobile.webp');
+    background-size: 100% min(100%, 45rem);
+  }
+
+  .hero-heading {
+    font-size: clamp(2.1rem, 9.5vw, 2.75rem);
+  }
+
+  .hero-action {
+    width: min(100%, 16rem);
+    min-height: 48px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glint, .hero-motion-control { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: hero-wave-drift 12s ease-in-out infinite alternate;
+  }
+
+  .hero[data-paused='true']::before {
+    animation-play-state: paused;
+  }
+
+  .hero-action:hover {
+    translate: 0 -2px;
+  }
+}
+
+@keyframes hero-wave-drift {
+  from { transform: translate3d(-4px, -3px, 0); }
+  to { transform: translate3d(4px, 3px, 0); }
+}

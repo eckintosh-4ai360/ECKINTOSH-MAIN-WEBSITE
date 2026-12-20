@@ -1,7 +1,8 @@
-import React from 'react';
-import { ChevronRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowDown, ArrowRight, Pause, Play } from 'lucide-react';
 import type { SiteContent } from '../data/contentData';
-import { pillClass } from './ui';
+import { useInView } from '../hooks';
+import './Hero.css';
 
 interface HeroProps {
   content: SiteContent['hero'];
@@ -9,41 +10,69 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ content, onOpenPlanner }) => {
+  const [paused, setPaused] = useState(false);
+  const { ref, inView } = useInView<HTMLElement>({ once: false, threshold: 0, rootMargin: '0px' });
+
   return (
     <section
+      ref={ref}
       id="hero"
       aria-labelledby="hero-heading"
-      className="flex min-h-[620px] items-center bg-white px-6 py-28 md:min-h-[720px] md:py-36"
+      data-paused={paused || !inView}
+      className="hero relative isolate overflow-hidden px-5 text-center"
     >
-      <div className="mx-auto max-w-[980px] text-center">
-        <p className="animate-fade-up text-[15px] font-semibold md:text-[17px]">
-          <span className="text-brand-gradient">{content.eyebrow}</span>
+      <div className="mx-auto max-w-[1120px] [overflow-wrap:anywhere]">
+        <p className="flex items-center justify-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-blue-700 sm:text-[13px]">
+          <svg
+            aria-hidden="true"
+            className="h-5 w-7 shrink-0 max-[360px]:hidden"
+            viewBox="0 0 28 20"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeWidth="2.5"
+          >
+            <path d="M2 9v3 M6.8 5v10 M11.6 2v16 M16.4 6v8 M21.2 4v12 M26 8v4" />
+          </svg>
+          {content.eyebrow}
         </p>
 
         <h1
           id="hero-heading"
-          className="animate-fade-up mt-4 text-[44px] font-bold leading-[1.04] tracking-[-0.025em] text-neutral-950 [animation-delay:80ms] sm:text-[60px] md:text-[80px]"
+          className="hero-heading mt-5 text-balance font-bold leading-[1.1] tracking-[-0.042em] text-[#0c142b] sm:mt-6"
         >
-          {content.title} <span className="text-brand-gradient">{content.highlight}</span>
+          {content.title} <span className="hero-highlight">{content.highlight}</span>
         </h1>
 
-        <p className="animate-fade-up mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-neutral-600 [animation-delay:160ms] md:text-[21px]">
+        <p className="mx-auto mt-5 max-w-[610px] text-balance text-[15px] leading-relaxed text-slate-600 sm:text-[17px]">
           {content.description}
         </p>
 
-        <div className="animate-fade-up mt-9 flex flex-col items-center justify-center gap-4 [animation-delay:240ms] sm:flex-row sm:gap-6">
-          <button type="button" onClick={() => onOpenPlanner(content.primaryCtaTopic)} className={pillClass('primary', 'lg')}>
-            {content.primaryCtaLabel}
-          </button>
-          <a
-            href="#solutions"
-            className="group inline-flex items-center gap-1 text-[17px] font-medium text-blue-600 hover:underline"
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8 sm:gap-4">
+          <button
+            type="button"
+            onClick={() => onOpenPlanner(content.primaryCtaTopic)}
+            className="hero-action hero-primary group"
           >
+            {content.primaryCtaLabel}
+            <ArrowRight aria-hidden="true" className="size-[1.15em] shrink-0 transition-transform group-hover:translate-x-1" />
+          </button>
+          <a href="#solutions" className="hero-action hero-secondary group">
             {content.secondaryCtaLabel}
-            <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            <ArrowDown aria-hidden="true" className="size-[1.15em] shrink-0 transition-transform group-hover:translate-y-0.5" />
           </a>
         </div>
       </div>
+      <span className="hero-glint" aria-hidden="true" data-paused={paused || !inView} />
+      <button
+        type="button"
+        className="hero-motion-control"
+        onClick={() => setPaused((value) => !value)}
+        aria-label={paused ? 'Play background animation' : 'Pause background animation'}
+        title={paused ? 'Play background animation' : 'Pause background animation'}
+      >
+        {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+      </button>
     </section>
   );
 };
