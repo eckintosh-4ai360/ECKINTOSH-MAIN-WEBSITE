@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
-import { ArrowDown, ArrowRight, Pause, Play } from 'lucide-react';
+import React from 'react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import type { SiteContent } from '../data/contentData';
-import { useInView } from '../hooks';
 import './Hero.css';
 
 interface HeroProps {
@@ -10,15 +9,10 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ content, onOpenPlanner }) => {
-  const [paused, setPaused] = useState(false);
-  const { ref, inView } = useInView<HTMLElement>({ once: false, threshold: 0, rootMargin: '0px' });
-
   return (
     <section
-      ref={ref}
       id="hero"
       aria-labelledby="hero-heading"
-      data-paused={paused || !inView}
       className="hero relative isolate overflow-hidden px-5 text-center"
     >
       <div className="mx-auto max-w-[1120px] [overflow-wrap:anywhere]">
@@ -55,11 +49,11 @@ export const Hero: React.FC<HeroProps> = ({ content, onOpenPlanner }) => {
             className="hero-action hero-primary group"
           >
             {content.primaryCtaLabel}
-            <ArrowRight aria-hidden="true" className="size-[1.15em] shrink-0 transition-transform group-hover:translate-x-1" />
+            <ArrowRight aria-hidden="true" className="size-[1.15em] shrink-0" />
           </button>
           <a href="#solutions" className="hero-action hero-secondary group">
             {content.secondaryCtaLabel}
-            <ArrowDown aria-hidden="true" className="size-[1.15em] shrink-0 transition-transform group-hover:translate-y-0.5" />
+            <ArrowDown aria-hidden="true" className="size-[1.15em] shrink-0" />
           </a>
         </div>
       </div>
@@ -74,15 +68,6 @@ export const Hero: React.FC<HeroProps> = ({ content, onOpenPlanner }) => {
         </defs>
         <path d="M-40 32 C310 32 340 165 720 165 S1130 32 1480 32" fill="none" stroke="url(#hero-curve-gradient)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
       </svg>
-      <button
-        type="button"
-        className="hero-motion-control"
-        onClick={() => setPaused((value) => !value)}
-        aria-label={paused ? 'Play background animation' : 'Pause background animation'}
-        title={paused ? 'Play background animation' : 'Pause background animation'}
-      >
-        {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
-      </button>
     </section>
   );
 };
