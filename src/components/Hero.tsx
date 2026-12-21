@@ -63,7 +63,17 @@ export const Hero: React.FC<HeroProps> = ({ content, onOpenPlanner }) => {
           </a>
         </div>
       </div>
-      <span className="hero-glint" aria-hidden="true" data-paused={paused || !inView} />
+      <svg className="hero-curve" aria-hidden="true" viewBox="0 0 1440 200" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="hero-curve-gradient">
+            <stop stopColor="#3181ff" stopOpacity="0" />
+            <stop offset=".2" stopColor="#3181ff" stopOpacity=".8" />
+            <stop offset=".7" stopColor="#8a5cf6" stopOpacity=".8" />
+            <stop offset="1" stopColor="#8a5cf6" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M-40 32 C310 32 340 165 720 165 S1130 32 1480 32" fill="none" stroke="url(#hero-curve-gradient)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      </svg>
       <button
         type="button"
         className="hero-motion-control"

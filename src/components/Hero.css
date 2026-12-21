@@ -1,17 +1,10 @@
 .hero {
   padding-top: clamp(7rem, 13svh, 8.5rem);
   padding-bottom: clamp(10.5rem, 14vw, 13rem);
-  background-color: white;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  z-index: -1;
-  pointer-events: none;
-  background: white url('/images/hero-waves.webp') center bottom no-repeat;
-  background-size: 100% min(100%, clamp(26rem, 52vw, 50rem));
+  background:
+    radial-gradient(ellipse 55% 42% at 25% 100%, #dbeafe 0%, transparent 100%),
+    radial-gradient(ellipse 55% 42% at 75% 100%, #ede9fe 0%, transparent 100%),
+    #fff;
 }
 
 .hero-heading {
@@ -65,28 +58,13 @@
   outline-offset: 4px;
 }
 
-/* A single small moving highlight keeps the wave artwork inexpensive to render. */
-.hero-glint {
+.hero-curve {
   position: absolute;
-  bottom: 12%;
-  left: 26%;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 5px 2px #8dd9ff, 0 0 12px 4px #557bff99;
+  left: -2%;
+  bottom: 0;
+  width: 104%;
+  height: clamp(85px, 11vw, 150px);
   pointer-events: none;
-  animation: hero-glint-drift 10s ease-in-out infinite alternate;
-}
-
-.hero-glint[data-paused='true'] {
-  animation-play-state: paused;
-}
-
-@keyframes hero-glint-drift {
-  from { transform: translate3d(-15px, 7px, 0); opacity: 0.35; }
-  50% { opacity: 0.9; }
-  to { transform: translate3d(100px, -12px, 0); opacity: 0.45; }
 }
 
 .hero-motion-control {
@@ -113,11 +91,6 @@
     padding-bottom: 9.5rem;
   }
 
-  .hero::before {
-    background-image: url('/images/hero-waves-mobile.webp');
-    background-size: 100% min(100%, 45rem);
-  }
-
   .hero-heading {
     font-size: clamp(2.1rem, 9.5vw, 2.75rem);
   }
@@ -130,15 +103,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-glint, .hero-motion-control { display: none; }
+  .hero-motion-control { display: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero::before {
-    animation: hero-wave-drift 12s ease-in-out infinite alternate;
+  .hero-curve {
+    animation: hero-curve-drift 12s ease-in-out infinite alternate;
   }
 
-  .hero[data-paused='true']::before {
+  .hero[data-paused='true'] .hero-curve {
     animation-play-state: paused;
   }
 
@@ -147,7 +120,7 @@
   }
 }
 
-@keyframes hero-wave-drift {
-  from { transform: translate3d(-4px, -3px, 0); }
-  to { transform: translate3d(4px, 3px, 0); }
+@keyframes hero-curve-drift {
+  from { transform: translate3d(-1%, -4px, 0); }
+  to { transform: translate3d(1%, 4px, 0); }
 }
