@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://eckintosh.com/sitemap.xml
+Sitemap: https://www.eckintosh.com/sitemap.xml

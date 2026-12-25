@@ -1186,8 +1186,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     ctaTopic: 'General Inquiry',
   },
   hero: {
-    eyebrow: 'Intelligent Digital Engineering',
-    title: 'Technology that makes',
+    eyebrow: 'Custom Software & Digital Systems',
+    title: 'Eckintosh builds technology that makes',
     highlight: 'complexity simple.',
     description:
       'Eckintosh builds custom software, mobile apps and business systems for teams in Ghana and beyond.',
