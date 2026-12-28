@@ -109,7 +109,7 @@ available.
 | File | Photographer | Source |
 | --- | --- | --- |
 | engineers | X (@disruptxn) | https://unsplash.com/photos/kwzWjTnDPLk |
-| phone-user | Francisco Venâncio | https://unsplash.com/photos/G_ov3T7WCZg |
+| phone-user | Eckintosh (generated) | Custom studio e-commerce hero image |
 | shopper | Vitaly Gariev | https://unsplash.com/photos/pzrDjRo-qGs |
 | accra | Barnabas Lartey-Odoi Tetteh | https://unsplash.com/photos/5YdLNHzwux4 |
 | business | The Jopwell Collection | https://unsplash.com/photos/LJL7wx7PM3Y |
@@ -117,9 +117,9 @@ available.
 | web-design | Tran Mau Tri Tam | https://unsplash.com/photos/h7v_38e3iGE |
 | coding | Arif Riyanto | https://unsplash.com/photos/G1N9kDHqBrQ |
 | pharmacy | Ninthgrid | https://unsplash.com/photos/uNawp6qgpcE |
-| classroom | Emmanuel Ikwuegbu | https://unsplash.com/photos/VC6MGt9ZoBA |
-| shop-owner | Ali Mkumbwa | https://unsplash.com/photos/EOkN2pRjFsg |
-| learner | Vitaly Gariev | https://unsplash.com/photos/4JFBqeP3VRQ |
+| classroom | Eckintosh (generated) | Custom studio classroom image |
+| shop-owner | Eckintosh (generated) | Custom studio POS shop image |
+| learner | Eckintosh (generated) | Custom studio learning platform image |
 
 All are free for commercial use under the [Unsplash License](https://unsplash.com/license);
 attribution isn't required but is kept here.

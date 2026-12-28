@@ -25,7 +25,7 @@ const photo = (name: string, alt: string, position?: string, format?: SitePhoto[
 
 export const PHOTOS = {
   engineers: photo('engineers', 'Two software engineers reviewing code together on a laptop', '62% 50%'),
-  phoneUser: photo('phone-user', 'A young man smiling as he uses an app on his phone', '62% 40%'),
+  phoneUser: photo('phone-user', 'A smiling woman holding up her phone displaying an online store page', '62% 28%'),
   shopper: photo('shopper', 'A customer paying for an online order on his phone with a bank card', '50% 35%'),
   accra: photo('accra', 'The Accra skyline on a clear day', '50% 60%'),
   business: photo('business', 'A business manager working from her laptop and notes in an office', '55% 40%'),
@@ -34,9 +34,9 @@ export const PHOTOS = {
   ecommerce: photo('ecommerce', 'A customer shopping online with an ecommerce checkout on a laptop', '50% 50%', 'jpg'),
   coding: photo('coding', 'A developer writing code at a desktop monitor', '45% 55%'),
   pharmacy: photo('pharmacy', 'A pharmacist showing a customer a medicine box at the counter', '55% 40%'),
-  classroom: photo('classroom', 'A student reading aloud in a busy classroom', '30% 40%'),
-  shopOwner: photo('shop-owner', 'A shop owner at the counter of her provisions store', '50% 55%'),
-  learner: photo('learner', 'A student with headphones taking an online course on her laptop', '60% 40%'),
+  classroom: photo('classroom', 'Students sitting at classroom desks working together on laptops', '72% 60%'),
+  shopOwner: photo('shop-owner', 'A shop owner smiling as she rings up a sale on a countertop POS tablet', '68% 45%'),
+  learner: photo('learner', 'A student with headphones taking an online course on her laptop at a study desk', '62% 32%'),
 } as const;
 
 /** A real product capture shown inside browser chrome. */
