@@ -17,6 +17,19 @@
 }
 
 .studio-site main section { scroll-margin-top: var(--nav-height); }
+
+/* The navbar slides away while scrolling down and returns on the first scroll up.
+   `translate` is only set while hidden: a transformed header would become the containing
+   block for the fixed mobile menu and flyout backdrop inside it. */
+.site-header {
+  transition: translate 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-header.is-hidden {
+  translate: 0 -100%;
+  transition-duration: 280ms;
+}
+/* Keyboard users tabbing into the hidden bar bring it back. */
+.site-header.is-hidden:has(:focus-visible) { translate: none; }
 .studio-site :where(button, a, [tabindex]):focus-visible {
   outline: 3px solid #4889fc;
   outline-offset: 3px;
@@ -447,4 +460,5 @@
   .hero-steps button,
   .hero-steps button::after { transition: none; }
   .hero-steps button[aria-pressed="true"]::after { background: white; }
+  .site-header { transition: none; }
 }

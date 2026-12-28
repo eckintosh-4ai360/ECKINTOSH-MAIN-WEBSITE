@@ -4,7 +4,7 @@ import type { Product, SiteContent } from '../data/contentData';
 import { systemCategoryFor } from '../data/systemCategories';
 import { PHOTOS } from '../data/siteMedia';
 import { getIcon } from '../lib/icons';
-import { useBodyScrollLock, useEscape } from '../hooks';
+import { useBodyScrollLock, useEscape, useHideOnScroll } from '../hooks';
 import { Photo } from './ui';
 
 interface NavbarProps {
@@ -29,6 +29,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [systemsOpen, setSystemsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+
+  const hidden = useHideOnScroll(mobileMenuOpen || systemsOpen);
 
   useBodyScrollLock(mobileMenuOpen);
   useEscape(systemsOpen || mobileMenuOpen, () => {
@@ -79,7 +81,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => setSystemsOpen(false)}>
+    <header
+      className={`site-header fixed inset-x-0 top-0 z-50${hidden ? ' is-hidden' : ''}`}
+      onMouseLeave={() => setSystemsOpen(false)}
+    >
       <div className="relative z-20 border-b border-slate-200 bg-white">
         <div className="studio-wrap flex h-[var(--nav-height)] items-center justify-between gap-4">
           {/* Brand */}

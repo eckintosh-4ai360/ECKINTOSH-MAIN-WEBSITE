@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 /** True once the element has scrolled into view; stays true unless `once` is false. */
 export function useInView<T extends HTMLElement = HTMLDivElement>(
@@ -96,6 +97,46 @@ export function useCountUp(value: string, active: boolean, duration = 1400): str
   }, [active, duration, parsed, reduced, value]);
 
   return display;
+}
+
+/**
+ * True while the page scrolls down past `offset`; false again on the first upward scroll.
+ * Always false while `paused` (e.g. a menu is open) or near the top of the page.
+ */
+export function useHideOnScroll(paused: boolean, offset = 80) {
+  const [hidden, setHidden] = useState(false);
+  const hiddenRef = useRef(false);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
+
+  useEffect(() => {
+    // Clamp to the scrollable range so iOS overscroll bounce doesn't read as a direction change.
+    const scrollY = () =>
+      Math.min(Math.max(0, window.scrollY), document.documentElement.scrollHeight - window.innerHeight);
+    let lastY = scrollY();
+
+    const onScroll = () => {
+      const y = scrollY();
+      const delta = y - lastY;
+      lastY = y;
+      const next = pausedRef.current || y <= offset ? false : delta > 0 ? true : delta < 0 ? false : hiddenRef.current;
+      if (next === hiddenRef.current) return;
+      hiddenRef.current = next;
+      // Commit within this scroll event so the slide starts on this frame, not two frames later.
+      flushSync(() => setHidden(next));
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [offset]);
+
+  useEffect(() => {
+    if (!paused) return;
+    hiddenRef.current = false;
+    setHidden(false);
+  }, [paused]);
+
+  return hidden;
 }
 
 /** Locks body scroll while `locked` is true (used by modals and the palette). */
