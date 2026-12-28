@@ -7,6 +7,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import multer from 'multer';
 import { v2 as cloudinary } from 'cloudinary';
+import { waitUntil } from '@vercel/functions';
 import { DEFAULT_SITE_CONTENT, type CaseStudy, type SiteContent } from '../src/data/contentData';
 import { mergeSiteContent, stampContentVersion } from '../src/data/contentMerge';
 import { query } from './db';
@@ -18,6 +19,14 @@ import {
   sendTestNotification,
   toPublicSettings,
 } from './mailer';
+import {
+  loadSmsSettings,
+  saveSmsSettings,
+  sendTestSms,
+  smsNewInquiry,
+  SmsSettingsError,
+  toPublicSmsSettings,
+} from './sms';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -333,6 +342,39 @@ app.post('/api/admin/settings/notifications/test', requireAdmin, async (_req, re
   }
 });
 
+app.get('/api/admin/settings/sms', requireAdmin, async (_req, res) => {
+  try {
+    res.json(toPublicSmsSettings(await loadSmsSettings()));
+  } catch (error) {
+    console.error(error);
+    sendError(res, 500, 'Failed to load SMS settings.');
+  }
+});
+
+app.put('/api/admin/settings/sms', requireAdmin, async (req, res) => {
+  try {
+    res.json(toPublicSmsSettings(await saveSmsSettings(req.body)));
+  } catch (error) {
+    if (error instanceof SmsSettingsError) {
+      sendError(res, 400, error.message);
+      return;
+    }
+    console.error(error);
+    sendError(res, 500, 'Failed to save SMS settings.');
+  }
+});
+
+app.post('/api/admin/settings/sms/test', requireAdmin, async (_req, res) => {
+  try {
+    res.json({ ok: true, ...(await sendTestSms()) });
+  } catch (error) {
+    console.error('[sms] Test failed:', error instanceof Error ? error.message : error);
+    // The provider's own rejection (no balance, unapproved sender ID, bad key)
+    // is the most useful thing the admin can see.
+    sendError(res, 400, error instanceof Error ? error.message : 'Failed to send the test SMS.');
+  }
+});
+
 app.get('/api/case-studies', async (_req, res) => {
   try {
     res.json(await listCaseStudies(false));
@@ -371,9 +413,12 @@ app.post('/api/inquiries', async (req, res) => {
     const saved = inquiryFromRow(result.rows[0]);
     res.status(201).json(saved);
 
-    // After responding: the visitor should never wait on Gmail, and a mail
-    // failure must not turn a captured inquiry into an error for them.
-    void notifyNewInquiry(saved);
+    // After responding: the visitor should never wait on Gmail or the SMS
+    // provider, and a failed alert must not turn a captured inquiry into an
+    // error for them. On Vercel the function can be frozen as soon as the
+    // response is sent; waitUntil keeps it alive until both alerts finish.
+    // Elsewhere it is a no-op and the long-lived process finishes them anyway.
+    waitUntil(Promise.allSettled([notifyNewInquiry(saved), smsNewInquiry(saved)]));
   } catch (error) {
     console.error(error);
     sendError(res, 500, 'Failed to submit inquiry.');

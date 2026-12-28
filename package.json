@@ -14,6 +14,7 @@
     "admin:set-password": "node --import tsx server/set-admin-password.ts"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.8",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.10.0",
     "clsx": "2.1.1",
