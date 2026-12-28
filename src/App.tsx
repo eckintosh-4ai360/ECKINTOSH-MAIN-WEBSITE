@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import './landing.css';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { QuickLinks } from './components/QuickLinks';
 import { WhatWeDo } from './components/WhatWeDo';
 import { SystemsIndex } from './components/SystemsIndex';
 import { WhyUs } from './components/WhyUs';
@@ -112,14 +111,7 @@ export function App() {
       <main id="main-content">
         <Hero
           content={content.hero}
-          featuredSystem={publicProducts.find((product) => product.id === 'inventory-pos')}
-          onSelectProduct={setSelectedProduct}
-          onOpenPlanner={handleOpenPlanner}
-        />
-
-        <QuickLinks
           products={publicProducts}
-          customTopic={content.products.ctaTopic}
           onSelectProduct={setSelectedProduct}
           onOpenPlanner={handleOpenPlanner}
         />
