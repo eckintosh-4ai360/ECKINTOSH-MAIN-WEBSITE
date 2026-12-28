@@ -8,6 +8,14 @@ interface FooterProps {
   onOpenPlanner: (topic?: string) => void;
 }
 
+/** Official profiles. Keep in sync with the `sameAs` list in index.html. */
+const SOCIAL_LINKS = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/eckintosh-technology/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/eckintosh_/' },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@eckintosh' },
+  { label: 'X', href: 'https://x.com/eckintosh_tech' },
+];
+
 /** Hash routes that render a separate page need a reload to switch views. */
 const openRoute = (event: React.MouseEvent, route: string) => {
   event.preventDefault();
@@ -58,6 +66,13 @@ export const Footer: React.FC<FooterProps> = ({ brand, content, onOpenPlanner })
                   {content.directConnectLabel}
                 </button>
               </li>
+              {SOCIAL_LINKS.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className="hover:text-neutral-900 hover:underline">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
               <li className="flex items-start gap-2">
                 <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
                 {content.statusLine}
