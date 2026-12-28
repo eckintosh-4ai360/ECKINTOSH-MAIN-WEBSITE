@@ -143,7 +143,10 @@ function refreshText<T extends object>(section: T, defaults: T, previous: Partia
 }
 
 function refreshLandingCopy(content: SiteContent) {
-  if (content.hero.title === "Eckintosh builds technology that makes" && content.hero.highlight === "complexity simple.") {
+  if (
+    (content.hero.title === "Eckintosh builds technology that makes" && content.hero.highlight === "complexity simple.") ||
+    (content.hero.title === "From the till" && content.hero.highlight === "to the classroom")
+  ) {
     content.hero.title = DEFAULT_SITE_CONTENT.hero.title;
     content.hero.highlight = DEFAULT_SITE_CONTENT.hero.highlight;
   }

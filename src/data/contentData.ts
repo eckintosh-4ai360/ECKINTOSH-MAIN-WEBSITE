@@ -1187,8 +1187,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   hero: {
     eyebrow: 'Software studio · Accra, Ghana',
-    title: 'From the till',
-    highlight: 'to the classroom',
+    title: 'Technology that makes',
+    highlight: 'complexity simple.',
     description:
       'We build custom software for the people running shops, schools and businesses across Ghana and beyond.',
     primaryCtaLabel: 'Start a project',
