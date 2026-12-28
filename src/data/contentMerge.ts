@@ -156,6 +156,9 @@ function refreshLandingCopy(content: SiteContent) {
     primaryCtaLabel: "Start a Project",
     secondaryCtaLabel: "Explore Systems",
   });
+  refreshText(content.hero, DEFAULT_SITE_CONTENT.hero, {
+    eyebrow: "Software studio · Accra, Ghana",
+  });
   refreshText(content.services, DEFAULT_SITE_CONTENT.services, {
     eyebrow: "What We Do",
     title: "From idea to intelligent digital product.",

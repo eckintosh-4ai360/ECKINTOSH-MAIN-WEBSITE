@@ -1186,7 +1186,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     ctaTopic: 'General Inquiry',
   },
   hero: {
-    eyebrow: 'Software studio · Accra, Ghana',
+    eyebrow: 'Software studio · Mumford, Ghana',
     title: 'Technology that makes',
     highlight: 'complexity simple.',
     description:
