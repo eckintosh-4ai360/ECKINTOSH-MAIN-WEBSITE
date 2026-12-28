@@ -30,7 +30,7 @@
 }
 /* Keyboard users tabbing into the hidden bar bring it back. */
 .site-header.is-hidden:has(:focus-visible) { translate: none; }
-.studio-site :where(button, a, [tabindex]):focus-visible {
+.studio-site :where(button, a, summary, [tabindex]):focus-visible {
   outline: 3px solid #4889fc;
   outline-offset: 3px;
 }
@@ -86,7 +86,7 @@
 .studio-link { color: var(--ink); }
 .studio-link:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
 .studio-actions svg, .studio-link svg, .contact-details svg, .studio-location svg, .quote-controls svg,
-.catalogue-title svg, .service-list button > svg {
+.catalogue-title svg {
   flex: none;
   width: 20px;
   height: 20px;
@@ -360,21 +360,97 @@
   gap: clamp(48px, 8vw, 128px);
 }
 .service-list { border-top: 1px solid var(--line); }
-.service-list li { border-bottom: 1px solid var(--line); }
-.service-list button {
+.service-list > li { border-bottom: 1px solid var(--line); }
+.service-list summary, .system-modules summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center;
+}
+.service-list summary::-webkit-details-marker, .system-modules summary::-webkit-details-marker { display: none; }
+.service-list summary {
   display: flex; align-items: center; gap: 24px; width: 100%; min-height: 104px;
   padding-block: 20px; text-align: start;
 }
 .service-photo { flex: none; width: 88px; height: 76px; overflow: hidden; }
-.service-copy { flex: 1; }
+.service-copy { flex: 1; min-width: 0; }
 .service-copy strong, .catalogue-title strong, .about-details dt {
   font-size: clamp(20px, 1.7vw, 26px); line-height: 1.25; font-weight: 500; letter-spacing: -.035em;
 }
 .service-copy > span, .catalogue-summary, .about-details dd {
   display: block; margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--text);
 }
-.service-list button > svg, .catalogue-title svg { color: var(--blue); }
-.service-list button:hover strong, .catalogue-item:hover strong { color: var(--blue); }
+.service-list summary:hover strong, .catalogue-item:hover strong { color: var(--blue); }
+.service-list summary > svg, .system-modules summary > svg {
+  width: 18px; height: 18px; flex: none; color: var(--muted); stroke-width: 1.5;
+  transition: transform 160ms;
+}
+.service-list details[open] summary > svg, .system-modules[open] summary > svg { transform: rotate(180deg); }
+.service-list details[open] .service-copy > span { display: none; }
+.service-detail { padding: 0 0 24px 112px; color: var(--text); font-size: 15px; line-height: 1.6; }
+.service-detail dl { display: grid; gap: 16px; margin-block: 20px 12px; font-size: 14px; }
+.service-detail dl > div { display: grid; grid-template-columns: 132px 1fr; gap: 16px; }
+.service-detail dt, .system-specs dt, .system-specs h3 { font-weight: 500; color: var(--ink); }
+.service-detail .studio-link { color: var(--blue); }
+.detail-list { list-style: disc; padding-inline-start: 20px; display: grid; gap: 8px; }
+.detail-list li::marker { color: var(--muted); }
+
+/* System details */
+.system-detail {
+  width: min(920px, calc(100% - 48px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  border-radius: 16px;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 16px 48px rgb(8 17 31 / 16%);
+}
+.system-detail::backdrop { background: rgb(8 17 31 / 54%); }
+.system-sheet { padding: 32px; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.system-header, .system-footer, .system-modules summary {
+  display: flex; justify-content: space-between; gap: 16px;
+}
+.system-header { align-items: flex-start; }
+.system-header h2 {
+  margin-top: 8px; font-size: 28px; font-weight: 500; line-height: 1.24;
+  letter-spacing: -.025em; text-wrap: balance;
+}
+.system-status { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.system-status span { width: 8px; height: 8px; border-radius: 50%; background: #168657; }
+.system-close {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; color: var(--muted);
+  border-radius: 8px; transition: background-color 160ms;
+}
+.system-close:hover { background: var(--paper); color: var(--ink); }
+.system-detail button svg, .service-detail button svg { width: 18px; height: 18px; stroke-width: 1.5; flex: none; }
+.system-overview { margin-block: 24px; }
+.system-overview.has-demo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: start; }
+.system-copy { color: var(--text); }
+.system-copy .detail-list { margin-top: 20px; color: var(--ink); font-size: 14px; }
+.system-preview { display: grid; gap: 8px; text-align: start; border-radius: 8px; }
+.system-preview-image {
+  display: block; overflow: hidden; aspect-ratio: 1.7; border-radius: 8px;
+  background: var(--paper); border: 1px solid var(--line);
+}
+.system-preview-image img { width: 100%; height: 100%; object-fit: cover; }
+.system-preview-label {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; font-size: 14px;
+}
+.system-preview-label span { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 400; }
+.system-preview:hover .system-preview-label, .system-modules summary:hover { color: var(--blue); }
+.system-modules, .system-footer { border-top: 1px solid var(--line); }
+.system-modules summary { min-height: 56px; font-weight: 500; }
+.system-specs { display: grid; gap: 24px; padding-bottom: 24px; font-size: 14px; color: var(--text); }
+.system-specs dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
+.system-specs dd, .system-specs p { margin-top: 4px; }
+.demo-header { align-items: center; }
+.demo-header h2 { margin: 0; font-size: 18px; text-align: center; letter-spacing: 0; }
+.demo-header .studio-link { flex: none; gap: 8px; font-size: 14px; min-height: 44px; }
+.system-demo { margin: 12px auto 20px; }
+@media (min-width: 700px) {
+  .system-demo { max-width: clamp(480px, calc((100dvh - 340px) * 1.7), 100%); }
+}
+.system-footer { align-items: center; padding-top: 20px; }
+.system-footer p { font-size: 14px; max-width: 56ch; color: var(--text); }
+.system-footer button { flex: none; }
 
 .catalogue-section, .quotes-section { background: var(--paper); }
 .catalogue-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 40px; }
@@ -431,26 +507,45 @@
 
 @media (max-width: 999px) {
   .catalogue-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .service-list button { gap: 16px; }
+  .service-list summary { gap: 16px; }
+  .service-detail { padding-left: 104px; }
+  .service-detail dl > div { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (max-width: 899px) {
   .studio-site { --nav-height: 64px; }
   .services-layout, .about-layout, .quote-layout, .contact-layout { grid-template-columns: 1fr; gap: 32px; }
   .about-layout { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .studio-heading { max-width: 64ch; }
+  .service-detail dl > div { grid-template-columns: 132px 1fr; gap: 16px; }
+}
+@media (max-width: 699px) {
+  .system-detail { width: calc(100% - 24px); max-height: calc(100dvh - 24px); }
+  .system-sheet { padding: 20px; }
+  .system-header { gap: 8px; }
+  .system-header h2 { font-size: 22px; }
+  .demo-header h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .system-overview.has-demo, .system-specs dl { grid-template-columns: 1fr; gap: 20px; }
+  .system-overview { margin-block: 16px; }
+  .system-preview { display: flex; gap: 12px; align-items: center; }
+  .system-preview-image { width: 112px; flex: none; }
+  .system-preview-label { flex: 1; flex-wrap: wrap; }
+  .system-footer { flex-direction: column; align-items: stretch; padding-top: 16px; }
 }
 @media (max-width: 639px) {
   .catalogue-heading { display: block; margin-bottom: 24px; }
   .catalogue-heading .studio-link { margin-top: 12px; }
   .catalogue-grid, .about-layout { grid-template-columns: 1fr; }
-  .service-list button { min-height: 88px; gap: 12px; }
+  .service-list summary { min-height: 88px; gap: 12px; }
   .service-photo { width: 60px; height: 68px; }
   .service-copy strong { font-size: 18px; }
   .service-copy > span { font-size: 14px; }
+  .service-detail { padding-left: 0; }
+  .service-detail dl > div { grid-template-columns: 1fr; gap: 4px; }
   .contact-details { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .service-list summary > svg, .system-modules summary > svg { transition: none; }
   .quote-track { scroll-behavior: auto; }
   .hero-frame.is-active,
   .hero-frame.is-exiting,

@@ -135,6 +135,69 @@ function merge(base: unknown, override: unknown, keepStoredArrays: boolean): unk
   return override;
 }
 
+// Upgrade shipped detail text field by field so catalogue edits survive.
+const previousDetails: Record<string, Record<string, unknown>> = {
+  'web-experiences': {
+    fullDesc: "We create fast, polished websites and ecommerce experiences that make it easy for customers to discover your brand, browse your products, and buy with confidence.",
+    features: ["Conversion-Focused Website Design","Ecommerce Storefronts & Checkout","CMS & Product Management","Performance & Accessibility"],
+    deliverables: ["Marketing Website","Ecommerce Storefront","Content Management System","Product Catalogue & Checkout"],
+    idealFor: "Businesses and brands that need a high-performing website or online store.",
+  },
+  'mobile-apps': {
+    fullDesc: "We craft fast, intuitive mobile apps using Flutter and native frameworks that deliver seamless user journeys, offline synchronization, and instant local mobile money integrations.",
+    features: ["Cross-Platform iOS & Android","Integrated Mobile Money (MTN, Telecel, AT)","Push Notifications & Offline Support","Biometric Authentication"],
+    deliverables: ["App Store & Play Store Submissions","Mobile App Source Code","Analytics Integration"],
+  },
+  'seo': {
+    fullDesc: "We are a search engine optimization company specialising in relevant on-page and off-page SEO to help you achieve the desired rankings in search results.",
+    title: "SEO&Growth",
+    features: ["Technical & On-Page SEO","Keyword Research & Content Strategy","Off-Page SEO & Link Building","Ranking Performance Reporting"],
+    deliverables: ["SEO Audit & Ranking Roadmap","On-Page Optimisation","Off-Page SEO Campaign","Monthly Ranking Reports"],
+    idealFor: "Businesses looking to improve their organic visibility and reach qualified search traffic.",
+  },
+  'business-systems': {
+    fullDesc: "Transition your business away from error-prone spreadsheets into a unified management hub that handles inventory, billing, staff activity, and operational reporting in real time.",
+    features: ["Automated Invoicing & Billing","Real-Time Operational Analytics","Staff & Resource Scheduling","Centralized Audit Logs"],
+    deliverables: ["ERP/CRM System","Custom Reporting Engine","Staff Training Sessions"],
+  },
+  'school-management': {
+    description: "Built ground-up for basic and secondary schools in Ghana and across Africa. It removes administrative drag by connecting school leadership, teachers, accountants, students and parents through one secure, audited system that works on any device.",
+    keyFeatures: ["Automated fee tracking with Mobile Money and card settlement","GES-compliant terminal reports and cumulative assessment engine","Parent SMS broadcast and secure parent portal","Staff attendance, appraisal and payroll integration"],
+  },
+  'ai-assistant': {
+    description: "EckinDev pulls a delivery team's whole operation into one workspace \u2014 projects, sprints, tasks, notes, whiteboards, standups and the GitHub repository itself. On top of it sits an assistant that scores every open item for urgency and risk, builds the day's plan, and prepares actions for approval instead of waiting to be asked.",
+    keyFeatures: ["AI focus ranking that scores every task for urgency and delay risk","Code Ops: browse repositories, edit files and open pull requests in-workspace","Sprints, tasks, standups, notes and whiteboards in one place","Workspace analytics on completion, status mix and overdue pressure"],
+  },
+  'pharmacy-management': {
+    description: "Purpose-built for community pharmacies and hospital dispensaries. It handles prescription capture, batch-level stock control with expiry alerting, insurance and NHIS claim lines, and produces the records regulators ask for without a paper trail hunt.",
+    keyFeatures: ["Fast dispensing counter with drug interaction warnings","Batch and expiry tracking with automatic reorder points","Prescription records linked to prescriber and patient history","NHIS / insurance claim lines and controlled-substance register"],
+  },
+  'inventory-pos': {
+    description: "A fast touch-first POS backed by a serious inventory engine. It works during internet outages, syncs the moment connection returns, and gives owners live visibility of sales, margins, shrinkage and staff performance across every branch.",
+    keyFeatures: ["Offline-first touch POS with barcode scanning and split payments","Multi-branch stock transfers with live variance tracking","Profit-per-product, per-branch and per-cashier reporting","Automatic low-stock alerts and supplier purchase orders"],
+  },
+  'ecommerce-platform': {
+    description: "Single-merchant storefronts or full multi-vendor marketplaces, engineered around how African customers really buy: Mobile Money first, delivery fees by zone, WhatsApp order support, and payouts that merchants can reconcile to the cedi.",
+    keyFeatures: ["One-tap MoMo, card and pay-on-delivery checkout","Multi-vendor storefronts with automated split payouts","Zone-based delivery pricing and live rider dispatch","Abandoned cart recovery over SMS and WhatsApp"],
+  },
+  'learning-platform': {
+    description: "A full learning management platform for schools, training institutes and corporate academies. Instructors publish structured courses with video, notes and quizzes; learners study on low-bandwidth connections; administrators see exactly who is progressing and who has stalled.",
+    keyFeatures: ["Structured courses with video, notes, downloads and quizzes","Auto-marked assessments with question banks and timed exams","Low-bandwidth mode and downloadable offline lessons","Verifiable certificates and cohort progress analytics"],
+  },
+};
+
+function refreshDetails<T extends { id: string }>(items: T[], defaults: T[]) {
+  for (const item of items) {
+    const previous = previousDetails[item.id];
+    const original = defaults.find((entry) => entry.id === item.id);
+    if (!previous || !original) continue;
+
+    for (const key of Object.keys(previous) as (keyof T & string)[]) {
+      if (isEqual(item[key], previous[key])) item[key] = original[key];
+    }
+  }
+}
+
 /** Adopt revised wording only while a field still contains its shipped default. */
 function refreshText<T extends object>(section: T, defaults: T, previous: Partial<T>) {
   for (const key of Object.keys(previous) as (keyof T)[]) {
@@ -205,6 +268,8 @@ export function mergeSiteContent(stored: unknown): SiteContent {
   if (refreshDefaultServices) {
     merged.services.items = DEFAULT_SITE_CONTENT.services.items;
   }
+  refreshDetails(merged.services.items, DEFAULT_SITE_CONTENT.services.items);
+  refreshDetails(merged.products.items, DEFAULT_SITE_CONTENT.products.items);
   if (merged.hero.description === 'We design and build intelligent software, digital platforms and management systems that help organizations operate smarter, serve customers better and grow with confidence.') {
     merged.hero.description = DEFAULT_SITE_CONTENT.hero.description;
   }

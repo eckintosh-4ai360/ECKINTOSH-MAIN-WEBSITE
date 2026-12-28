@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import type { SiteContent } from '../data/contentData';
 import { SERVICE_PHOTOS } from '../data/siteMedia';
 import { Photo } from './ui';
@@ -18,18 +18,54 @@ export function WhatWeDo({ content, onOpenPlanner }: WhatWeDoProps) {
           <p>{content.description}</p>
         </header>
         <ul className="service-list">
-          {content.items.slice(0, 5).map((service) => {
+          {content.items.map((service) => {
             const photo = SERVICE_PHOTOS[service.id];
             return (
               <li key={service.id}>
-                <button type="button" onClick={() => onOpenPlanner(`Service inquiry: ${service.title}`)} aria-label={`Discuss ${service.title}`} aria-describedby={`service-summary-${service.id}`}>
-                  {photo && <span className="service-photo"><Photo photo={photo} sizes="96px" /></span>}
-                  <span className="service-copy">
-                    <strong>{service.title}</strong>
-                    <span id={`service-summary-${service.id}`}>{service.shortDesc}</span>
-                  </span>
-                  <ArrowUpRight aria-hidden="true" />
-                </button>
+                <details name="services">
+                  <summary>
+                    {photo && <span className="service-photo"><Photo photo={photo} sizes="96px" /></span>}
+                    <span className="service-copy">
+                      <strong>{service.title}</strong>
+                      <span>{service.shortDesc}</span>
+                    </span>
+                    <ChevronDown aria-hidden="true" />
+                  </summary>
+                  <div className="service-detail">
+                    <p>{service.fullDesc}</p>
+                    <dl>
+                      {service.features?.length > 0 && (
+                        <div>
+                          <dt>What’s included</dt>
+                          <dd>
+                            <ul className="detail-list">
+                              {service.features.map((feature) => <li key={feature}>{feature}</li>)}
+                            </ul>
+                          </dd>
+                        </div>
+                      )}
+                      {service.deliverables?.length > 0 && (
+                        <div>
+                          <dt>What you get</dt>
+                          <dd>{service.deliverables.join(' · ')}</dd>
+                        </div>
+                      )}
+                      {service.idealFor && (
+                        <div>
+                          <dt>Who it’s for</dt>
+                          <dd>{service.idealFor}</dd>
+                        </div>
+                      )}
+                    </dl>
+                    <button
+                      type="button"
+                      className="studio-link"
+                      onClick={() => onOpenPlanner(`Service inquiry: ${service.title}`)}
+                    >
+                      Discuss this service <ArrowRight aria-hidden="true" />
+                    </button>
+                  </div>
+                </details>
               </li>
             );
           })}

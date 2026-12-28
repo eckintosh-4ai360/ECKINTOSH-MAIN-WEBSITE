@@ -107,60 +107,58 @@ export const SERVICES: Service[] = [
     id: "web-experiences",
     title: "Websites & Ecommerce",
     shortDesc: "Fast, conversion-focused websites and ecommerce experiences built to help your brand sell online.",
-    fullDesc: "We create fast, polished websites and ecommerce experiences that make it easy for customers to discover your brand, browse your products, and buy with confidence.",
+    fullDesc: "We build sites where you can update pages, add products and manage orders yourself.",
     iconName: "Globe",
     features: [
-      "Conversion-Focused Website Design",
-      "Ecommerce Storefronts & Checkout",
-      "CMS & Product Management",
-      "Performance & Accessibility"
+      "Design for phones and desktops",
+      "Product catalogue and checkout",
+      "Page and product editing",
+      "Accessibility and speed checks"
     ],
-    deliverables: ["Marketing Website", "Ecommerce Storefront", "Content Management System", "Product Catalogue & Checkout"],
-    idealFor: "Businesses and brands that need a high-performing website or online store."
+    deliverables: ["A website or online store","A content management system"],
+    idealFor: "Businesses selling online or introducing their brand."
   },
   {
     id: "mobile-apps",
     title: "Mobile Applications",
     shortDesc: "Modern Android and iOS experiences designed around your customers.",
-    fullDesc: "We craft fast, intuitive mobile apps using Flutter and native frameworks that deliver seamless user journeys, offline synchronization, and instant local mobile money integrations.",
+    fullDesc: "We build Android and iOS apps that work offline and sync when the connection returns.",
     iconName: "Smartphone",
     features: [
-      "Cross-Platform iOS & Android",
-      "Integrated Mobile Money (MTN, Telecel, AT)",
-      "Push Notifications & Offline Support",
-      "Biometric Authentication"
+      "Mobile Money with MTN, Telecel and AT",
+      "Push notifications and offline access",
+      "Fingerprint or face sign-in"
     ],
-    deliverables: ["App Store & Play Store Submissions", "Mobile App Source Code", "Analytics Integration"],
+    deliverables: ["App source code","Usage analytics","App Store and Google Play submissions"],
     idealFor: "Consumer brands, logistics networks, and service platforms."
   },
   {
     id: "seo",
-    title: "SEO&Growth",
+    title: "SEO & Growth",
     shortDesc: "Relevant on-page and off-page SEO to help you achieve stronger rankings in search results.",
-    fullDesc: "We are a search engine optimization company specialising in relevant on-page and off-page SEO to help you achieve the desired rankings in search results.",
+    fullDesc: "We find what customers search for, fix issues that stop search engines finding your pages and track which searches bring visitors.",
     iconName: "TrendingUp",
     features: [
-      "Technical & On-Page SEO",
-      "Keyword Research & Content Strategy",
-      "Off-Page SEO & Link Building",
-      "Ranking Performance Reporting"
+      "Keyword research and content planning",
+      "Technical checks and page improvements",
+      "Links from relevant sites"
     ],
-    deliverables: ["SEO Audit & Ranking Roadmap", "On-Page Optimisation", "Off-Page SEO Campaign", "Monthly Ranking Reports"],
-    idealFor: "Businesses looking to improve their organic visibility and reach qualified search traffic."
+    deliverables: ["An SEO audit and action plan","Monthly search ranking reports"],
+    idealFor: "Businesses that want customers to find them through search."
   },
   {
     id: "business-systems",
     title: "Business Management Systems",
     shortDesc: "Digitize operations, automate workflows and centralize your data.",
-    fullDesc: "Transition your business away from error-prone spreadsheets into a unified management hub that handles inventory, billing, staff activity, and operational reporting in real time.",
+    fullDesc: "We turn your spreadsheets into one system for stock, billing, staff schedules and reports.",
     iconName: "LayoutDashboard",
     features: [
-      "Automated Invoicing & Billing",
-      "Real-Time Operational Analytics",
-      "Staff & Resource Scheduling",
-      "Centralized Audit Logs"
+      "Automatic invoices and billing",
+      "Live reports on daily operations",
+      "Staff and resource scheduling",
+      "A record of changes to your data"
     ],
-    deliverables: ["ERP/CRM System", "Custom Reporting Engine", "Staff Training Sessions"],
+    deliverables: ["A custom ERP or CRM system","Reports for your team","Staff training"],
     idealFor: "Schools, healthcare clinics, utility providers, and corporate offices."
   }
 ];
@@ -178,12 +176,12 @@ export const PRODUCTS: Product[] = [
     accent: "blue",
     iconName: "GraduationCap",
     description:
-      "Built ground-up for basic and secondary schools in Ghana and across Africa. It removes administrative drag by connecting school leadership, teachers, accountants, students and parents through one secure, audited system that works on any device.",
+      "School staff can manage admissions, fees and grades in one place. Parents can check their child’s progress from a phone.",
     keyFeatures: [
-      "Automated fee tracking with Mobile Money and card settlement",
-      "GES-compliant terminal reports and cumulative assessment engine",
-      "Parent SMS broadcast and secure parent portal",
-      "Staff attendance, appraisal and payroll integration"
+      "Track fees paid by Mobile Money or card",
+      "Calculate grades and print GES terminal reports",
+      "Send SMS updates and share results with parents",
+      "Manage staff attendance, appraisals and payroll"
     ],
     metrics: [
       { label: "Active Students", value: "1,248" },
@@ -226,12 +224,12 @@ export const PRODUCTS: Product[] = [
     accent: "teal",
     iconName: "Sparkles",
     description:
-      "EckinDev pulls a delivery team's whole operation into one workspace \u2014 projects, sprints, tasks, notes, whiteboards, standups and the GitHub repository itself. On top of it sits an assistant that scores every open item for urgency and risk, builds the day's plan, and prepares actions for approval instead of waiting to be asked.",
+      "EckinDev ranks tasks by urgency and risk using your team’s projects, standups and GitHub activity. You approve every action it prepares.",
     keyFeatures: [
-      "AI focus ranking that scores every task for urgency and delay risk",
-      "Code Ops: browse repositories, edit files and open pull requests in-workspace",
-      "Sprints, tasks, standups, notes and whiteboards in one place",
-      "Workspace analytics on completion, status mix and overdue pressure"
+      "Plan sprints and track tasks",
+      "Edit code and open pull requests in your workspace",
+      "Share notes, whiteboards and standups",
+      "See overdue work and project progress"
     ],
     metrics: [
       { label: "Focus Score Accuracy", value: "94%" },
@@ -273,12 +271,12 @@ export const PRODUCTS: Product[] = [
     accent: "emerald",
     iconName: "Pill",
     description:
-      "Purpose-built for community pharmacies and hospital dispensaries. It handles prescription capture, batch-level stock control with expiry alerting, insurance and NHIS claim lines, and produces the records regulators ask for without a paper trail hunt.",
+      "Pharmacies and hospital dispensaries can track each prescription from the counter to the insurance claim and keep records for inspections.",
     keyFeatures: [
-      "Fast dispensing counter with drug interaction warnings",
-      "Batch and expiry tracking with automatic reorder points",
-      "Prescription records linked to prescriber and patient history",
-      "NHIS / insurance claim lines and controlled-substance register"
+      "Check for drug interactions when dispensing",
+      "Track batches, expiry dates and reorder levels",
+      "Link prescriptions to prescribers and patient records",
+      "Record NHIS claims and controlled medicines"
     ],
     metrics: [
       { label: "Dispense Time", value: "42s avg" },
@@ -320,12 +318,12 @@ export const PRODUCTS: Product[] = [
     accent: "amber",
     iconName: "ShoppingCart",
     description:
-      "A fast touch-first POS backed by a serious inventory engine. It works during internet outages, syncs the moment connection returns, and gives owners live visibility of sales, margins, shrinkage and staff performance across every branch.",
+      "Keep selling when the internet goes down. Sales sync when you reconnect, so you can see stock and profit across all your branches.",
     keyFeatures: [
-      "Offline-first touch POS with barcode scanning and split payments",
-      "Multi-branch stock transfers with live variance tracking",
-      "Profit-per-product, per-branch and per-cashier reporting",
-      "Automatic low-stock alerts and supplier purchase orders"
+      "Scan barcodes and split payments at checkout",
+      "Transfer stock and spot discrepancies between branches",
+      "Check profit by product, branch or cashier",
+      "Get low stock alerts and create purchase orders"
     ],
     metrics: [
       { label: "Checkout Speed", value: "11s avg" },
@@ -367,12 +365,12 @@ export const PRODUCTS: Product[] = [
     accent: "indigo",
     iconName: "Store",
     description:
-      "Single-merchant storefronts or full multi-vendor marketplaces, engineered around how African customers really buy: Mobile Money first, delivery fees by zone, WhatsApp order support, and payouts that merchants can reconcile to the cedi.",
+      "Run one shop or a marketplace with multiple sellers. Set delivery fees by area and match each payout to its orders in cedis.",
     keyFeatures: [
-      "One-tap MoMo, card and pay-on-delivery checkout",
-      "Multi-vendor storefronts with automated split payouts",
-      "Zone-based delivery pricing and live rider dispatch",
-      "Abandoned cart recovery over SMS and WhatsApp"
+      "Accept Mobile Money, cards and payment on delivery",
+      "Split payouts between sellers automatically",
+      "Assign riders and track deliveries",
+      "Follow up on abandoned carts by SMS or WhatsApp"
     ],
     metrics: [
       { label: "Checkout Completion", value: "96%" },
@@ -508,12 +506,12 @@ export const PRODUCTS: Product[] = [
     accent: "indigo",
     iconName: "BookOpen",
     description:
-      "A full learning management platform for schools, training institutes and corporate academies. Instructors publish structured courses with video, notes and quizzes; learners study on low-bandwidth connections; administrators see exactly who is progressing and who has stalled.",
+      "Publish courses for your school or training programme. Learners can study offline and instructors can see who needs help.",
     keyFeatures: [
-      "Structured courses with video, notes, downloads and quizzes",
-      "Auto-marked assessments with question banks and timed exams",
-      "Low-bandwidth mode and downloadable offline lessons",
-      "Verifiable certificates and cohort progress analytics"
+      "Create lessons with videos, notes and quizzes",
+      "Set timed exams and mark them automatically",
+      "Download lessons for offline study",
+      "Issue certificates and track progress by class"
     ],
     metrics: [
       { label: "Course Completion", value: "78%" },
