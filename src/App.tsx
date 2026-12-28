@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import './landing.css';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { QuickLinks } from './components/QuickLinks';
@@ -89,7 +90,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-neutral-950 font-sans antialiased">
+    <div className="studio-site min-h-screen bg-white font-sans antialiased">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-blue-600 focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
@@ -111,6 +112,8 @@ export function App() {
       <main id="main-content">
         <Hero
           content={content.hero}
+          featuredSystem={publicProducts.find((product) => product.id === 'inventory-pos')}
+          onSelectProduct={setSelectedProduct}
           onOpenPlanner={handleOpenPlanner}
         />
 

@@ -135,11 +135,67 @@ function merge(base: unknown, override: unknown, keepStoredArrays: boolean): unk
   return override;
 }
 
+/** Adopt revised wording only while a field still contains its shipped default. */
+function refreshText<T extends object>(section: T, defaults: T, previous: Partial<T>) {
+  for (const key of Object.keys(previous) as (keyof T)[]) {
+    if (section[key] === previous[key]) section[key] = defaults[key];
+  }
+}
+
+function refreshLandingCopy(content: SiteContent) {
+  if (content.hero.title === "Eckintosh builds technology that makes" && content.hero.highlight === "complexity simple.") {
+    content.hero.title = DEFAULT_SITE_CONTENT.hero.title;
+    content.hero.highlight = DEFAULT_SITE_CONTENT.hero.highlight;
+  }
+  refreshText(content.hero, DEFAULT_SITE_CONTENT.hero, {
+    eyebrow: "Custom Software & Digital Systems",
+    description: "Eckintosh builds custom software, mobile apps and business systems for teams in Ghana and beyond.",
+    primaryCtaLabel: "Start a Project",
+    secondaryCtaLabel: "Explore Systems",
+  });
+  refreshText(content.services, DEFAULT_SITE_CONTENT.services, {
+    eyebrow: "What We Do",
+    title: "From idea to intelligent digital product.",
+    description: "We build reliable software systems that eliminate operational friction.",
+  });
+  refreshText(content.products, DEFAULT_SITE_CONTENT.products, {
+    eyebrow: "Systems Catalogue",
+    title: "Systems built around your work.",
+    description: "Explore the systems we build, from everyday management to commerce, learning, and sales.",
+    ctaLabel: "Build a Custom System",
+  });
+  refreshText(content.whyUs, DEFAULT_SITE_CONTENT.whyUs, {
+    eyebrow: "Why Choose Eckintosh",
+    title: "Technology built around your business.",
+    description: "We bring technical clarity, accountability, and reliable systems to every partnership.",
+    commitmentLabel: "Standard Engineering Commitment",
+  });
+  refreshText(content.testimonials, DEFAULT_SITE_CONTENT.testimonials, {
+    eyebrow: "Real Feedback",
+    title: "Trusted by organizations building what's next.",
+    description: "Hear directly from school leaders, operations managers, and business executives who run their core systems on Eckintosh software.",
+  });
+  if (content.cta.title === "Have a problem worth solving?" && content.cta.highlight === "Let's turn it into a digital product.") {
+    content.cta.title = DEFAULT_SITE_CONTENT.cta.title;
+    content.cta.highlight = DEFAULT_SITE_CONTENT.cta.highlight;
+  }
+  refreshText(content.cta, DEFAULT_SITE_CONTENT.cta, {
+    eyebrow: "Transform Operational Bottlenecks Into High-Performing Systems",
+    description: "Tell us what you're trying to build. We'll help you figure out the next step, from technical architecture to rapid deployment.",
+    primaryLabel: "Start a Conversation",
+    whatsappLabel: "Chat via WhatsApp · 053 115 2121",
+  });
+  refreshText(content.footer, DEFAULT_SITE_CONTENT.footer, {
+    description: "Designing and engineering intelligent software, digital platforms, and business systems for forward-thinking institutions and enterprises across West Africa and globally.",
+  });
+}
+
 export function mergeSiteContent(stored: unknown): SiteContent {
   if (!isPlainObject(stored)) return DEFAULT_SITE_CONTENT;
   const refreshDefaultServices = hasLegacyDefaultServices(stored) || hasPreviousSeoServiceLabel(stored);
   const keepStoredArrays = stored.contentVersion === CONTENT_VERSION;
   const merged = merge(DEFAULT_SITE_CONTENT, stored, keepStoredArrays) as SiteContent;
+  refreshLandingCopy(merged);
   if (refreshDefaultServices) {
     merged.services.items = DEFAULT_SITE_CONTENT.services.items;
   }

@@ -18,16 +18,12 @@ const openRoute = (event: React.MouseEvent, route: string) => {
 export const Footer: React.FC<FooterProps> = ({ brand, content, onOpenPlanner }) => {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      const y = element.getBoundingClientRect().top + window.pageYOffset - 48;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
+    document.querySelector(href)?.scrollIntoView({ block: 'start' });
   };
 
   return (
-    <footer className="bg-[#f5f5f7] text-[12px] leading-relaxed text-neutral-500">
-      <div className="mx-auto max-w-[1080px] px-6">
+    <footer className="bg-white text-sm leading-relaxed text-[var(--muted)]">
+      <div className="studio-wrap">
         <div className="flex flex-col gap-4 border-b border-black/10 py-8 md:flex-row md:items-center md:justify-between">
           <p className="max-w-xl">{content.description}</p>
           <button
@@ -73,8 +69,8 @@ export const Footer: React.FC<FooterProps> = ({ brand, content, onOpenPlanner })
         <div className="flex flex-col gap-3 border-t border-black/10 py-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="flex items-center gap-2.5">
-              <img src="/logo.png" alt="Eckintosh" className="h-5 w-auto object-contain" />
-              <span className="text-[11px] font-semibold tracking-[0.05em] uppercase text-neutral-500">
+              <img src="/logo-nav.png" alt="Eckintosh" className="h-8 w-auto object-contain" />
+              <span className="text-xs font-medium text-slate-600">
                 {brand.tagline}
               </span>
             </span>
@@ -88,7 +84,7 @@ export const Footer: React.FC<FooterProps> = ({ brand, content, onOpenPlanner })
             <a href="#/terms" onClick={(e) => openRoute(e, '/terms')} className="hover:text-neutral-900 hover:underline">
               Terms of Service
             </a>
-            <a href="#/admin" onClick={(e) => openRoute(e, '/admin')} className="text-neutral-400 hover:text-neutral-700">
+            <a href="#/admin" onClick={(e) => openRoute(e, '/admin')} className="hover:text-neutral-900 hover:underline">
               Admin
             </a>
             <span className="flex items-center gap-1 text-neutral-700">

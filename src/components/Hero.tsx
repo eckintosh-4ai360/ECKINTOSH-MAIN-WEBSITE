@@ -1,73 +1,57 @@
-import React from 'react';
-import { ArrowDown, ArrowRight } from 'lucide-react';
-import type { SiteContent } from '../data/contentData';
-import './Hero.css';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import type { Product, SiteContent } from '../data/contentData';
+import { PHOTOS } from '../data/siteMedia';
+import { Photo } from './ui';
 
 interface HeroProps {
   content: SiteContent['hero'];
+  featuredSystem?: Product;
+  onSelectProduct: (product: Product) => void;
   onOpenPlanner: (topic?: string) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ content, onOpenPlanner }) => {
+export function Hero({ content, featuredSystem, onSelectProduct, onOpenPlanner }: HeroProps) {
   return (
-    <section
-      id="hero"
-      aria-labelledby="hero-heading"
-      className="hero relative isolate overflow-hidden px-5 text-center"
-    >
-      <div className="mx-auto max-w-[1120px] [overflow-wrap:anywhere]">
-        <p className="flex items-center justify-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-blue-700 sm:text-[13px]">
-          <svg
-            aria-hidden="true"
-            className="h-5 w-7 shrink-0 max-[360px]:hidden"
-            viewBox="0 0 28 20"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeWidth="2.5"
-          >
-            <path d="M2 9v3 M6.8 5v10 M11.6 2v16 M16.4 6v8 M21.2 4v12 M26 8v4" />
-          </svg>
-          {content.eyebrow}
-        </p>
-
-        <h1
-          id="hero-heading"
-          className="hero-heading mt-5 text-balance font-bold leading-[1.1] tracking-[-0.042em] text-[#0c142b] sm:mt-6"
-        >
-          {content.title} <span className="hero-highlight">{content.highlight}</span>
-        </h1>
-
-        <p className="mx-auto mt-5 max-w-[610px] text-balance text-[15px] leading-relaxed text-slate-600 sm:text-[17px]">
-          {content.description}
-        </p>
-
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8 sm:gap-4">
-          <button
-            type="button"
-            onClick={() => onOpenPlanner(content.primaryCtaTopic)}
-            className="hero-action hero-primary group"
-          >
-            {content.primaryCtaLabel}
-            <ArrowRight aria-hidden="true" className="size-[1.15em] shrink-0" />
-          </button>
-          <a href="#solutions" className="hero-action hero-secondary group">
-            {content.secondaryCtaLabel}
-            <ArrowDown aria-hidden="true" className="size-[1.15em] shrink-0" />
-          </a>
+    <section id="hero" aria-labelledby="hero-heading" className="studio-hero">
+      <div className="studio-wrap hero-layout">
+        <div className="hero-copy">
+          <p className="studio-label">{content.eyebrow}</p>
+          <h1 id="hero-heading">
+            {content.title}{' '}
+            <span>{content.highlight}</span>
+          </h1>
+          <p className="hero-description">{content.description}</p>
+          <div className="studio-actions">
+            <button type="button" className="studio-button" onClick={() => onOpenPlanner(content.primaryCtaTopic)}>
+              {content.primaryCtaLabel} <ArrowRight aria-hidden="true" />
+            </button>
+            <a href="#solutions" className="studio-link">
+              {content.secondaryCtaLabel} <ArrowDown aria-hidden="true" />
+            </a>
+          </div>
         </div>
+
+        <figure className="hero-feature">
+          <div className="hero-photo">
+            <Photo
+              photo={featuredSystem ? PHOTOS.shopOwner : PHOTOS.engineers}
+              sizes="(min-width: 1344px) 648px, (min-width: 900px) 50vw, 100vw"
+              priority
+            />
+          </div>
+          {featuredSystem && (
+            <figcaption>
+              <button type="button" onClick={() => onSelectProduct(featuredSystem)} aria-label={`View ${featuredSystem.shortName} system`}>
+                <span>
+                  <span className="feature-label">Featured system</span>
+                  <strong>{featuredSystem.shortName}</strong>
+                </span>
+                <ArrowUpRight aria-hidden="true" />
+              </button>
+            </figcaption>
+          )}
+        </figure>
       </div>
-      <svg className="hero-curve" aria-hidden="true" viewBox="0 0 1440 200" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="hero-curve-gradient">
-            <stop stopColor="#3181ff" stopOpacity="0" />
-            <stop offset=".2" stopColor="#3181ff" stopOpacity=".8" />
-            <stop offset=".7" stopColor="#8a5cf6" stopOpacity=".8" />
-            <stop offset="1" stopColor="#8a5cf6" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d="M-40 32 C310 32 340 165 720 165 S1130 32 1480 32" fill="none" stroke="url(#hero-curve-gradient)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-      </svg>
     </section>
   );
-};
+}

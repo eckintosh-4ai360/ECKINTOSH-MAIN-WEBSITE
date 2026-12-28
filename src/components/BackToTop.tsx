@@ -12,12 +12,14 @@ export const BackToTop: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  if (!visible) return null;
+
   const scrollToHero = () => {
     const element = document.querySelector('#hero');
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      element.scrollIntoView({ block: 'start' });
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0 });
     }
   };
 
@@ -26,9 +28,7 @@ export const BackToTop: React.FC = () => {
       type="button"
       onClick={scrollToHero}
       aria-label="Back to top"
-      className={`fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-white/85 hover:bg-white text-neutral-900 backdrop-blur-xl ring-1 ring-black/10 flex items-center justify-center shadow-lg shadow-black/10 transition-all duration-300 ${
-        visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
-      }`}
+      className="fixed bottom-4 right-4 z-40 grid size-11 place-items-center rounded-lg border border-slate-300 bg-white text-slate-800 hover:text-blue-700"
     >
       <ArrowUp className="w-5 h-5" />
     </button>

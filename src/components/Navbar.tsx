@@ -1,10 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ChevronDown, ChevronRight, Menu, MessageSquare, Search, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Menu, MessageSquare, Search, X } from 'lucide-react';
 import type { Product, SiteContent } from '../data/contentData';
 import { systemCategoryFor } from '../data/systemCategories';
 import { PHOTOS } from '../data/siteMedia';
 import { getIcon } from '../lib/icons';
-import { accentOf } from '../systems/theme';
 import { useBodyScrollLock, useEscape } from '../hooks';
 import { Photo } from './ui';
 
@@ -27,7 +26,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenPalette,
   onSelectProduct,
 }) => {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [systemsOpen, setSystemsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -42,13 +40,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     () => navigation.links.map((link) => link.href).filter((href) => href.startsWith('#')),
     [navigation.links]
   );
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Scrollspy: highlight whichever section currently owns the viewport.
   useEffect(() => {
@@ -79,10 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const goTo = (event: React.MouseEvent, href: string) => {
     event.preventDefault();
     closeAll();
-    const element = document.querySelector(href);
-    if (!element) return;
-    const y = element.getBoundingClientRect().top + window.pageYOffset - 48;
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    document.querySelector(href)?.scrollIntoView({ block: 'start' });
   };
 
   const openProduct = (product: Product) => {
@@ -90,16 +78,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     onSelectProduct(product);
   };
 
-  const solid = scrolled || systemsOpen || mobileMenuOpen;
-
   return (
     <header className="fixed inset-x-0 top-0 z-50" onMouseLeave={() => setSystemsOpen(false)}>
-      <div
-        className={`relative z-20 border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${
-          solid ? 'border-black/[0.08] bg-white/85' : 'border-transparent bg-white/60'
-        }`}
-      >
-        <div className="mx-auto flex h-12 max-w-[1080px] items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="relative z-20 border-b border-slate-200 bg-white">
+        <div className="studio-wrap flex h-[var(--nav-height)] items-center justify-between gap-4">
           {/* Brand */}
           <a
             href="#hero"
@@ -108,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex shrink-0 items-center gap-2"
             aria-label="Eckintosh home"
           >
-            <img src="/logo.png" alt="Eckintosh" className="h-7 w-auto object-contain" />
+            <img src="/logo-nav.png" alt="Eckintosh" width="448" height="181" className="h-12 w-auto object-contain" />
           </a>
 
           {/* Desktop nav */}
@@ -125,9 +107,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <a
                     href={link.href}
                     onClick={(event) => goTo(event, link.href)}
-                    className={`px-3.5 py-3 text-[12.5px] transition-colors ${
+                    className={`px-4 py-3 text-sm transition-colors ${
                       active || (isSystems && systemsOpen)
-                        ? 'text-neutral-950'
+                        ? 'font-medium text-[var(--blue)]'
                         : 'text-neutral-600 hover:text-neutral-950'
                     }`}
                     aria-current={active ? 'true' : undefined}
@@ -166,9 +148,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenPlanner(navigation.ctaTopic)}
-              className="ml-1 hidden items-center rounded-full bg-neutral-950 px-3.5 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-neutral-800 sm:inline-flex"
+              className="ml-2 hidden min-h-10 items-center gap-2 rounded-lg bg-[var(--ink)] px-4 text-sm font-medium text-white transition-colors hover:bg-[var(--blue)] sm:inline-flex"
             >
-              {navigation.ctaLabel}
+              {navigation.ctaLabel} <ArrowUpRight aria-hidden="true" className="size-4" />
             </button>
 
             <button
@@ -191,12 +173,12 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Systems flyout (desktop) */}
       <div
         id="systems-flyout"
-        className={`absolute inset-x-0 top-full z-10 hidden origin-top border-b border-black/[0.08] bg-white/95 backdrop-blur-xl transition-all duration-300 lg:block ${
+        className={`absolute inset-x-0 top-full z-10 hidden origin-top border-b border-black/[0.08] bg-white transition-[opacity,transform,visibility] duration-150 lg:block ${
           systemsOpen ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'
         }`}
         onMouseEnter={() => setSystemsOpen(true)}
       >
-        <div className="mx-auto grid max-w-[1080px] grid-cols-[1.4fr_1fr_1.1fr] gap-12 px-6 pb-14 pt-10">
+        <div className="studio-wrap grid grid-cols-[1.4fr_1fr_1.1fr] gap-12 py-10">
           <div>
             <p className="text-[12px] text-neutral-500">Explore systems</p>
             <ul className="mt-4 space-y-2.5">
@@ -275,17 +257,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             href={SYSTEMS_HREF}
             tabIndex={systemsOpen ? 0 : -1}
             onClick={(event) => goTo(event, SYSTEMS_HREF)}
-            className="group relative block overflow-hidden rounded-2xl"
+            className="group block self-start overflow-hidden"
           >
             <div className="aspect-[4/3]">
               <Photo
                 photo={PHOTOS.shopOwner}
                 sizes="340px"
-                className="transition-transform duration-700 group-hover:scale-[1.04]"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+            <div className="bg-[var(--ink)] p-4 text-white">
               <p className="text-[15px] font-semibold">See every system at work</p>
               <p className="mt-0.5 flex items-center gap-1 text-[12px] text-white/80">
                 Browse the catalogue <ChevronRight className="h-3.5 w-3.5" />
@@ -295,11 +275,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Blurs the page behind the open flyout. */}
+      {/* Backdrop for the desktop flyout. */}
       <div
         aria-hidden="true"
         onMouseEnter={() => setSystemsOpen(false)}
-        className={`fixed inset-0 top-12 hidden bg-white/30 backdrop-blur-md transition-opacity duration-300 lg:block ${
+        className={`fixed inset-0 top-[var(--nav-height)] hidden bg-slate-950/10 transition-opacity duration-300 lg:block ${
           systemsOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       />
@@ -308,17 +288,16 @@ export const Navbar: React.FC<NavbarProps> = ({
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-12 z-10 overflow-y-auto bg-white lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[var(--nav-height)] z-10 overflow-y-auto bg-white lg:hidden"
         >
           <div className="px-8 pb-12 pt-6">
             <nav aria-label="Mobile" className="space-y-1">
-              {navigation.links.map((link, index) => (
+              {navigation.links.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
                   onClick={(event) => goTo(event, link.href)}
-                  className="animate-menu-item block py-1.5 text-[28px] font-semibold tracking-[-0.01em] text-neutral-900"
-                  style={{ animationDelay: `${index * 35}ms` }}
+                  className="block py-1.5 text-[28px] font-semibold tracking-[-0.01em] text-neutral-900"
                 >
                   {link.label}
                 </a>
@@ -327,19 +306,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <p className="mt-10 text-[12px] text-neutral-500">Explore systems</p>
             <ul className="mt-3 space-y-1">
-              {products.map((product, index) => {
+              {products.map((product) => {
                 const Icon = getIcon(product.iconName);
-                const accent = accentOf(product.accent);
                 return (
-                  <li key={product.id} className="animate-menu-item" style={{ animationDelay: `${160 + index * 30}ms` }}>
+                  <li key={product.id}>
                     <button
                       type="button"
                       onClick={() => openProduct(product)}
                       className="flex w-full items-center gap-3 py-2 text-left"
                     >
                       <span
-                        className="grid h-9 w-9 shrink-0 place-items-center rounded-full"
-                        style={{ backgroundColor: `${accent.hex}14`, color: accent.hex }}
+                        className="grid h-9 w-9 shrink-0 place-items-center bg-slate-50 text-slate-600"
                       >
                         <Icon className="h-4 w-4" />
                       </span>
@@ -360,7 +337,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   closeAll();
                   onOpenPlanner(navigation.ctaTopic);
                 }}
-                className="flex items-center justify-center gap-2 rounded-full bg-blue-600 py-3.5 text-[15px] font-medium text-white"
+                className="flex items-center justify-center gap-2 rounded-lg bg-[var(--blue)] py-3.5 text-[15px] font-medium text-white"
               >
                 {navigation.ctaLabel} <ArrowRight className="h-4 w-4" />
               </button>
@@ -368,9 +345,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-full py-3.5 text-[15px] font-medium text-neutral-900 ring-1 ring-inset ring-black/15"
+                className="flex items-center justify-center gap-2 rounded-lg py-3.5 text-[15px] font-medium text-neutral-900 ring-1 ring-inset ring-black/15"
               >
-                <MessageSquare className="h-4 w-4 text-emerald-600" /> Chat on WhatsApp
+                <MessageSquare className="h-4 w-4 text-slate-600" /> Chat on WhatsApp
               </a>
             </div>
           </div>

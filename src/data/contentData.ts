@@ -850,27 +850,27 @@ export const CASE_STUDIES: CaseStudy[] = [
 export const WHY_US_PILLARS = [
   {
     title: "Business-first thinking",
-    description: "We understand the problem before writing the code. Every architectural choice we make is aligned with your revenue, efficiency, and organizational goals.",
+    description: "We map out how your team works and which tasks take the most time before we write code.",
     iconName: "Target"
   },
   {
     title: "Built for scale",
-    description: "Our systems are designed to grow smoothly with your organization—from your first 100 users to hundreds of thousands without re-engineering.",
+    description: "We plan for more users, branches and records as your organisation grows.",
     iconName: "TrendingUp"
   },
   {
     title: "Modern technology",
-    description: "We utilize modern development practices, secure cloud backbones, and battle-tested frameworks like React, Flutter, and Node.js.",
+    description: "We build web and mobile software with React, Flutter and Node.js, and host it in the cloud.",
     iconName: "Layers"
   },
   {
     title: "Human support",
-    description: "You work directly with the senior engineers building your product. No confusing middle management or slow ticket queues.",
+    description: "The senior engineers building your product answer your questions and help your staff use it.",
     iconName: "Users"
   },
   {
     title: "Long-term partnership",
-    description: "We don't disappear after deployment. We continuous support, monitor, update, and scale your technology as your business evolves.",
+    description: "After launch, we monitor the system, make updates and adapt it as your business changes.",
     iconName: "ShieldCheck"
   }
 ];
@@ -1186,14 +1186,14 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     ctaTopic: 'General Inquiry',
   },
   hero: {
-    eyebrow: 'Custom Software & Digital Systems',
-    title: 'Eckintosh builds technology that makes',
-    highlight: 'complexity simple.',
+    eyebrow: 'Software studio · Accra, Ghana',
+    title: 'From the till',
+    highlight: 'to the classroom',
     description:
-      'Eckintosh builds custom software, mobile apps and business systems for teams in Ghana and beyond.',
-    primaryCtaLabel: 'Start a Project',
+      'We build custom software for the people running shops, schools and businesses across Ghana and beyond.',
+    primaryCtaLabel: 'Start a project',
     primaryCtaTopic: 'Hero Primary Request',
-    secondaryCtaLabel: 'Explore Systems',
+    secondaryCtaLabel: 'Browse systems',
   },
   trustBar: {
     eyebrow: 'Proven In Production',
@@ -1204,9 +1204,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     policy: 'Transparent metrics policy: No inflated numbers.',
   },
   services: {
-    eyebrow: 'What We Do',
-    title: 'From idea to intelligent digital product.',
-    description: 'We build reliable software systems that eliminate operational friction.',
+    eyebrow: 'Services',
+    title: 'What we build with you',
+    description: 'Bring us a brief or show us the work you do by hand. We can build the website, app or business system around it.',
     items: SERVICES,
     detailEyebrow: 'Service Details',
     featuresHeading: 'Core Engineering Features',
@@ -1216,11 +1216,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     ctaPrefix: 'Discuss',
   },
   products: {
-    eyebrow: 'Systems Catalogue',
-    title: 'Systems built around your work.',
-    description: 'Explore the systems we build, from everyday management to commerce, learning, and sales.',
+    eyebrow: 'Systems catalogue',
+    title: 'Explore the software',
+    description: 'Open a system to see its interface, the records it keeps and the people who use it.',
     items: PRODUCTS,
-    ctaLabel: 'Build a Custom System',
+    ctaLabel: 'Discuss a custom system',
     ctaTopic: 'Custom Product Engineering',
   },
   industries: {
@@ -1242,11 +1242,11 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     bannerCtaTopic: 'Custom Work Request',
   },
   whyUs: {
-    eyebrow: 'Why Choose Eckintosh',
-    title: 'Technology built around your business.',
-    description: 'We bring technical clarity, accountability, and reliable systems to every partnership.',
+    eyebrow: 'The studio',
+    title: 'Working with Eckintosh',
+    description: 'From the first conversation through launch and support, you work directly with the engineers building your software.',
     items: WHY_US_PILLARS,
-    commitmentLabel: 'Standard Engineering Commitment',
+    commitmentLabel: 'How we work',
   },
   techStack: {
     eyebrow: 'Battle-Tested Architecture',
@@ -1256,10 +1256,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     items: TECH_CATEGORIES,
   },
   testimonials: {
-    eyebrow: 'Real Feedback',
-    title: "Trusted by organizations building what's next.",
+    eyebrow: 'Client experiences',
+    title: "In their own words",
     description:
-      'Hear directly from school leaders, operations managers, and business executives who run their core systems on Eckintosh software.',
+      'School leaders and business operators on using Eckintosh software day to day.',
     items: TESTIMONIALS,
   },
   insights: {
@@ -1272,14 +1272,14 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     ctaTopic: 'Technical Advisory Session',
   },
   cta: {
-    eyebrow: 'Transform Operational Bottlenecks Into High-Performing Systems',
-    title: 'Have a problem worth solving?',
-    highlight: "Let's turn it into a digital product.",
+    eyebrow: 'Contact the studio',
+    title: 'What would you like',
+    highlight: "to build?",
     description:
-      "Tell us what you're trying to build. We'll help you figure out the next step, from technical architecture to rapid deployment.",
-    primaryLabel: 'Start a Conversation',
+      "Tell us what your team needs to do and how you handle it today. We’ll help you work out where to start.",
+    primaryLabel: 'Start a conversation',
     primaryTopic: 'CTA Section Inquiry',
-    whatsappLabel: 'Chat via WhatsApp · 053 115 2121',
+    whatsappLabel: 'Chat on WhatsApp',
     whatsappUrl: 'https://wa.me/233531152121',
     contactCards: [
       { iconName: 'PhoneCall', label: 'Direct Call: 053 115 2121' },
@@ -1289,7 +1289,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   footer: {
     description:
-      'Designing and engineering intelligent software, digital platforms, and business systems for forward-thinking institutions and enterprises across West Africa and globally.',
+      'Custom software, mobile apps and business systems from Accra, Ghana.',
     statusLine: 'All Systems Operational - Accra Engineering Hub',
     companyLinks: [
       { label: 'About', href: '#why-us' },

@@ -28,8 +28,8 @@ export const ScrollProgress: React.FC = () => {
   return (
     <div className="fixed top-0 left-0 right-0 h-0.5 z-[60] bg-transparent pointer-events-none">
       <div
-        className="h-full bg-gradient-to-r from-blue-500 via-indigo-400 to-cyan-400 transition-[width] duration-100 ease-out"
-        style={{ width: `${progress * 100}%` }}
+        className="h-full origin-left bg-[var(--blue)]"
+        style={{ transform: `scaleX(${progress})` }}
       />
     </div>
   );
