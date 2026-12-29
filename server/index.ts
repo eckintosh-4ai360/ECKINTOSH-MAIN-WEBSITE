@@ -12,6 +12,7 @@ import { DEFAULT_SITE_CONTENT, type CaseStudy, type SiteContent } from '../src/d
 import { mergeSiteContent, stampContentVersion } from '../src/data/contentMerge';
 import { query } from './db';
 import { allowedAlerts, guardInquiry, InquiryRejected } from './inquiryGuard';
+import { clearLoginAttempts, countLoginAttempt } from './loginGuard';
 import { caseStudyFromRow, initializeDatabase, normalizeCaseStudy, type CaseStudyRow } from './migrate';
 import {
   loadNotificationSettings,
@@ -536,6 +537,12 @@ app.post('/api/admin/login', async (req, res) => {
     const email = String(req.body.email || '').trim().toLowerCase();
     const password = String(req.body.password || '');
 
+    const waitMinutes = await countLoginAttempt(req);
+    if (waitMinutes) {
+      sendError(res, 429, `Too many sign-in attempts. Try again in ${waitMinutes} minute${waitMinutes === 1 ? '' : 's'}.`);
+      return;
+    }
+
     const result = await query<{ id: string; email: string; password_hash: string }>(
       'select id, email, password_hash from admin_users where lower(email) = $1 limit 1',
       [email]
@@ -547,6 +554,7 @@ app.post('/api/admin/login', async (req, res) => {
       return;
     }
 
+    await clearLoginAttempts(req);
     const payload = { sub: user.id, email: user.email };
     signAdminCookie(res, payload);
     res.json({ user: payload });

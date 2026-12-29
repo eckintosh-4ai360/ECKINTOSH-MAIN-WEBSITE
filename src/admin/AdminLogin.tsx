@@ -14,8 +14,8 @@ export const AdminLogin: React.FC = () => {
     setError(null);
     try {
       await signInAdmin(email, password);
-    } catch {
-      setError('Incorrect email or password.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to sign in.');
     } finally {
       setLoading(false);
     }

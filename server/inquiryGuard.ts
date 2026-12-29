@@ -1,4 +1,5 @@
 import type express from 'express';
+import { clientIp } from './clientIp';
 import { query } from './db';
 import type { InquiryNotification } from './mailer';
 
@@ -52,12 +53,6 @@ export class InquiryRejected extends Error {
   ) {
     super(message);
   }
-}
-
-/** Trusts the proxy header only on Vercel, which overwrites whatever the client sent. */
-function clientIp(req: express.Request): string {
-  const forwarded = process.env.VERCEL ? req.get('x-real-ip') : undefined;
-  return forwarded || req.socket.remoteAddress || 'unknown';
 }
 
 const attemptsByIp = new Map<string, number[]>();
