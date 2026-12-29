@@ -1,5 +1,6 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { SiteContent } from '../data/contentData';
+import { contactLinkFor } from '../lib/contact';
 import { getIcon } from '../lib/icons';
 
 interface CTAProps {
@@ -34,7 +35,13 @@ export function CTA({ content, onOpenPlanner }: CTAProps) {
         <ul className="contact-details">
           {content.contactCards.map((card) => {
             const Icon = getIcon(card.iconName);
-            return <li key={card.label}><Icon aria-hidden="true" />{card.label}</li>;
+            const link = contactLinkFor(card.label);
+            return (
+              <li key={card.label}>
+                <Icon aria-hidden="true" />
+                {link ? <a href={link.href} className="hover:text-white hover:underline">{card.label}</a> : card.label}
+              </li>
+            );
           })}
         </ul>
       </div>

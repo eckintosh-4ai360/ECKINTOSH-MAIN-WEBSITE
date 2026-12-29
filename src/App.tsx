@@ -131,7 +131,12 @@ export function App() {
         <CTA content={content.cta} onOpenPlanner={handleOpenPlanner} />
       </main>
 
-      <Footer brand={content.brand} content={publicFooter} onOpenPlanner={handleOpenPlanner} />
+      <Footer
+        brand={content.brand}
+        content={publicFooter}
+        contactCards={content.cta.contactCards}
+        onOpenPlanner={handleOpenPlanner}
+      />
 
       {/* Interactive layers */}
       <CommandPalette

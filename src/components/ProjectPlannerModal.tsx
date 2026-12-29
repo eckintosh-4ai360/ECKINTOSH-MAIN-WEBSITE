@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useMemo, useState } from 'react';
 import { ArrowLeft, CheckCircle2, ChevronDown, MessageSquare, ShieldCheck, X } from 'lucide-react';
 import type { Service, SiteContent } from '../data/contentData';
+import { contactLinkFor } from '../lib/contact';
 import { getIcon } from '../lib/icons';
 import { submitInquiry } from '../lib/inquiries';
 import { useBodyScrollLock, useEscape, useFocusTrap } from '../hooks';
@@ -59,6 +60,7 @@ export const ProjectPlannerModal: React.FC<ProjectPlannerModalProps> = ({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [referralCode, setReferralCode] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -113,6 +115,7 @@ export const ProjectPlannerModal: React.FC<ProjectPlannerModalProps> = ({
         email,
         // Keep the button they came from, so the team knows the context.
         notes: [initialTopic && `Opened from: ${initialTopic}`, message].filter(Boolean).join('\n\n'),
+        referralCode,
       });
       setSubmitted(true);
       trapRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
@@ -201,10 +204,17 @@ export const ProjectPlannerModal: React.FC<ProjectPlannerModalProps> = ({
           <ul className="mt-10 space-y-3 border-t border-black/10 pt-8 text-[14px] text-neutral-600">
             {contactCards.map((card) => {
               const Icon = getIcon(card.iconName, ShieldCheck);
+              const link = contactLinkFor(card.label);
               return (
                 <li key={card.label} className="flex items-center gap-3">
                   <Icon className="h-4 w-4 shrink-0 text-blue-600" />
-                  {card.label}
+                  {link ? (
+                    <a href={link.href} className="hover:text-neutral-950 hover:underline">
+                      {card.label}
+                    </a>
+                  ) : (
+                    card.label
+                  )}
                 </li>
               );
             })}
@@ -244,7 +254,21 @@ export const ProjectPlannerModal: React.FC<ProjectPlannerModalProps> = ({
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="relative space-y-5">
+              {/* Spam trap: out of sight, out of the tab order and hidden from screen readers. */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="planner-referral">Leave this field empty</label>
+                <input
+                  id="planner-referral"
+                  name="referralCode"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={referralCode}
+                  onChange={(event) => setReferralCode(event.target.value)}
+                />
+              </div>
+
               <Field label={content.projectTypePrompt.replace(/[:\s]+$/, '')} htmlFor="planner-interest">
                 <SelectBox id="planner-interest" value={interest} onChange={setInterest} required>
                   <option value="" disabled>
@@ -277,6 +301,7 @@ export const ProjectPlannerModal: React.FC<ProjectPlannerModalProps> = ({
                     type="text"
                     required
                     autoComplete="name"
+                    maxLength={100}
                     placeholder="Kwame Mensah"
                     value={fullName}
                     onChange={(event) => setFullName(event.target.value)}
@@ -288,6 +313,7 @@ export const ProjectPlannerModal: React.FC<ProjectPlannerModalProps> = ({
                     id="planner-org"
                     type="text"
                     autoComplete="organization"
+                    maxLength={150}
                     placeholder="Apex High School"
                     value={organization}
                     onChange={(event) => setOrganization(event.target.value)}
@@ -303,6 +329,7 @@ export const ProjectPlannerModal: React.FC<ProjectPlannerModalProps> = ({
                     type="tel"
                     required
                     autoComplete="tel"
+                    maxLength={40}
                     placeholder="+233 24 123 4567"
                     value={phone}
                     onChange={(event) => setPhone(event.target.value)}
@@ -315,6 +342,7 @@ export const ProjectPlannerModal: React.FC<ProjectPlannerModalProps> = ({
                     type="email"
                     required
                     autoComplete="email"
+                    maxLength={254}
                     placeholder="kwame@organization.com"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
@@ -338,6 +366,7 @@ export const ProjectPlannerModal: React.FC<ProjectPlannerModalProps> = ({
                   <input
                     id="planner-budget"
                     type="text"
+                    maxLength={150}
                     placeholder={content.budgetPlaceholder}
                     value={budget}
                     onChange={(event) => setBudget(event.target.value)}
@@ -350,6 +379,7 @@ export const ProjectPlannerModal: React.FC<ProjectPlannerModalProps> = ({
                 <textarea
                   id="planner-message"
                   rows={4}
+                  maxLength={4000}
                   placeholder="What are you trying to build or fix?"
                   value={message}
                   onChange={(event) => setMessage(event.target.value)}

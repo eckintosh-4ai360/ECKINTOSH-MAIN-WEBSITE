@@ -1,10 +1,12 @@
 import React from 'react';
 import { ChevronRight, Globe } from 'lucide-react';
 import type { NavLink, SiteContent } from '../data/contentData';
+import { contactLinkFor } from '../lib/contact';
 
 interface FooterProps {
   brand: SiteContent['brand'];
   content: SiteContent['footer'];
+  contactCards: SiteContent['cta']['contactCards'];
   onOpenPlanner: (topic?: string) => void;
 }
 
@@ -23,7 +25,7 @@ const openRoute = (event: React.MouseEvent, route: string) => {
   window.location.reload();
 };
 
-export const Footer: React.FC<FooterProps> = ({ brand, content, onOpenPlanner }) => {
+export const Footer: React.FC<FooterProps> = ({ brand, content, contactCards, onOpenPlanner }) => {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     document.querySelector(href)?.scrollIntoView({ block: 'start' });
@@ -52,6 +54,18 @@ export const Footer: React.FC<FooterProps> = ({ brand, content, onOpenPlanner })
               Connect
             </h3>
             <ul className="mt-3 space-y-2.5">
+              {contactCards.map((card) => {
+                const link = contactLinkFor(card.label);
+                return (
+                  link && (
+                    <li key={card.label}>
+                      <a href={link.href} className="hover:text-neutral-900 hover:underline">
+                        {link.text}
+                      </a>
+                    </li>
+                  )
+                );
+              })}
               <li>
                 <a href={content.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-neutral-900 hover:underline">
                   {content.whatsappLabel}

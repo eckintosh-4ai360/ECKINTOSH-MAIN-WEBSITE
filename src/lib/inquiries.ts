@@ -16,7 +16,10 @@ export interface Inquiry {
   createdAt: string;
 }
 
-export type NewInquiry = Omit<Inquiry, 'id' | 'status' | 'createdAt'>;
+export type NewInquiry = Omit<Inquiry, 'id' | 'status' | 'createdAt'> & {
+  /** Spam trap: hidden from people, so the server rejects anything that fills it. */
+  referralCode: string;
+};
 
 let inquiryPollTimer: number | null = null;
 

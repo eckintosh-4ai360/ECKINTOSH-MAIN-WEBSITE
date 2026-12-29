@@ -11,6 +11,7 @@ import { waitUntil } from '@vercel/functions';
 import { DEFAULT_SITE_CONTENT, type CaseStudy, type SiteContent } from '../src/data/contentData';
 import { mergeSiteContent, stampContentVersion } from '../src/data/contentMerge';
 import { query } from './db';
+import { allowedAlerts, guardInquiry, InquiryRejected } from './inquiryGuard';
 import { caseStudyFromRow, initializeDatabase, normalizeCaseStudy, type CaseStudyRow } from './migrate';
 import {
   loadNotificationSettings,
@@ -18,6 +19,7 @@ import {
   saveNotificationSettings,
   sendTestNotification,
   toPublicSettings,
+  type InquiryNotification,
 } from './mailer';
 import {
   loadSmsSettings,
@@ -384,13 +386,18 @@ app.get('/api/case-studies', async (_req, res) => {
   }
 });
 
+async function alertTeam(inquiry: InquiryNotification) {
+  const allowed = await allowedAlerts();
+  await Promise.allSettled([
+    allowed.email && notifyNewInquiry(inquiry),
+    allowed.sms && smsNewInquiry(inquiry),
+  ]);
+}
+
 app.post('/api/inquiries', async (req, res) => {
   try {
-    const inquiry = publicInquiryFromBody(req.body);
-    if (!inquiry.fullName || !inquiry.phone || !inquiry.email) {
-      sendError(res, 400, 'Name, phone, and email are required.');
-      return;
-    }
+    const inquiry = publicInquiryFromBody(req.body ?? {});
+    await guardInquiry(req, inquiry);
 
     const result = await query(
       `
@@ -418,8 +425,12 @@ app.post('/api/inquiries', async (req, res) => {
     // error for them. On Vercel the function can be frozen as soon as the
     // response is sent; waitUntil keeps it alive until both alerts finish.
     // Elsewhere it is a no-op and the long-lived process finishes them anyway.
-    waitUntil(Promise.allSettled([notifyNewInquiry(saved), smsNewInquiry(saved)]));
+    waitUntil(alertTeam(saved));
   } catch (error) {
+    if (error instanceof InquiryRejected) {
+      sendError(res, error.status, error.message);
+      return;
+    }
     console.error(error);
     sendError(res, 500, 'Failed to submit inquiry.');
   }
