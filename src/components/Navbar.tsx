@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Menu, MessageSquare, Search, X } from 'lucide-react';
 import type { Product, SiteContent } from '../data/contentData';
 import { systemCategoryFor } from '../data/systemCategories';
@@ -30,7 +30,30 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [systemsOpen, setSystemsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
-  const hidden = useHideOnScroll(mobileMenuOpen || systemsOpen);
+  const headerRef = useRef<HTMLElement>(null);
+  const [pastHeroIntro, setPastHeroIntro] = useState(false);
+  const hidden = useHideOnScroll(mobileMenuOpen || systemsOpen, 0);
+  const solid = pastHeroIntro || mobileMenuOpen || systemsOpen;
+
+  useEffect(() => {
+    const header = headerRef.current;
+    const hero = document.getElementById('hero');
+    if (!header || !hero) return;
+
+    const sync = () => {
+      const firstLine = hero.querySelector('.hero-location') ?? document.getElementById('hero-heading');
+      if (firstLine) setPastHeroIntro(firstLine.getBoundingClientRect().top < header.offsetHeight);
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(hero);
+    observer.observe(header);
+    window.addEventListener('scroll', sync, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', sync);
+    };
+  }, []);
 
   useBodyScrollLock(mobileMenuOpen);
   useEscape(systemsOpen || mobileMenuOpen, () => {
@@ -82,10 +105,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className={`site-header fixed inset-x-0 top-0 z-50${hidden ? ' is-hidden' : ''}`}
+      ref={headerRef}
+      className={`site-header fixed inset-x-0 top-0 z-50${solid ? ' is-solid' : ''}${hidden ? ' is-hidden' : ''}`}
       onMouseLeave={() => setSystemsOpen(false)}
     >
-      <div className="relative z-20 border-b border-slate-200 bg-white">
+      <div className="header-bar relative z-20">
         <div className="studio-wrap flex h-[var(--nav-height)] items-center justify-between gap-4">
           {/* Brand */}
           <a
@@ -153,7 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onOpenPlanner(navigation.ctaTopic)}
-              className="ml-2 hidden min-h-10 items-center gap-2 rounded-lg bg-[var(--ink)] px-4 text-sm font-medium text-white transition-colors hover:bg-[var(--blue)] sm:inline-flex"
+              className="header-cta ml-2 hidden min-h-10 items-center gap-2 rounded-lg bg-[var(--ink)] px-4 text-sm font-medium text-white transition-colors hover:bg-[var(--blue)] sm:inline-flex"
             >
               {navigation.ctaLabel} <ArrowUpRight aria-hidden="true" className="size-4" />
             </button>
