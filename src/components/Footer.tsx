@@ -87,10 +87,6 @@ export const Footer: React.FC<FooterProps> = ({ brand, content, contactCards, on
                   </a>
                 </li>
               ))}
-              <li className="flex items-start gap-2">
-                <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
-                {content.statusLine}
-              </li>
             </ul>
           </nav>
         </div>
