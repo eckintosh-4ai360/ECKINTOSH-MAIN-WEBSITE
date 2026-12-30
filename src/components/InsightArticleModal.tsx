@@ -111,7 +111,7 @@ export const InsightArticleModal: React.FC<InsightArticleModalProps> = ({
           <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-xl border border-blue-200 bg-gradient-to-r from-blue-50 via-white to-slate-50 p-6 sm:flex-row">
             <div>
               <h4 className="text-base font-bold text-slate-900">Ready to implement these solutions in your organization?</h4>
-              <p className="mt-1 text-xs text-slate-600">Talk to our software engineering team in Accra today.</p>
+              <p className="mt-1 text-xs text-slate-600">Talk to our software engineering team in Mumford today.</p>
             </div>
             <button
               onClick={() => {

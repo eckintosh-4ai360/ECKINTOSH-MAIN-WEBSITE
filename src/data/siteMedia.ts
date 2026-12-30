@@ -27,7 +27,7 @@ export const PHOTOS = {
   engineers: photo('engineers', 'Two software engineers reviewing code together on a laptop', '62% 50%'),
   phoneUser: photo('phone-user', 'A smiling woman holding up her phone displaying an online store page', '62% 28%'),
   shopper: photo('shopper', 'A customer paying for an online order on his phone with a bank card', '50% 35%'),
-  accra: photo('accra', 'The Accra skyline on a clear day', '50% 60%'),
+  Mumford: photo('Mumford', 'The Mumford skyline on a clear day', '50% 60%'),
   business: photo('business', 'A business manager working from her laptop and notes in an office', '55% 40%'),
   mobileApp: photo('mobile-app', 'A hand holding a phone running a finance dashboard app', '45% 50%'),
   webDesign: photo('web-design', 'A design workstation showing website layouts on two screens', '40% 55%'),

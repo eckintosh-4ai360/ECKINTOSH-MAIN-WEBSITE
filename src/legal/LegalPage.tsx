@@ -42,7 +42,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ title, updated, children }
 
     <footer className="border-t border-white/10 py-8">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 text-[11px] text-slate-500 font-mono">
-        © {new Date().getFullYear()} Eckintosh Technologies. Accra, Ghana.
+        © {new Date().getFullYear()} Eckintosh Technologies. Mumford, Ghana.
       </div>
     </footer>
   </div>

@@ -220,7 +220,7 @@ function refreshLandingCopy(content: SiteContent) {
     secondaryCtaLabel: "Explore Systems",
   });
   refreshText(content.hero, DEFAULT_SITE_CONTENT.hero, {
-    eyebrow: "Software studio · Accra, Ghana",
+    eyebrow: "Software studio · Mumford, Ghana",
   });
   refreshText(content.services, DEFAULT_SITE_CONTENT.services, {
     eyebrow: "What We Do",
