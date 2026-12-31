@@ -19,7 +19,7 @@ export function WhyUs({ content, location }: WhyUsProps) {
             <p>{content.description}</p>
           </header>
           <figure className="studio-location">
-            <Photo photo={PHOTOS.Mumford} sizes="(min-width: 900px) 40vw, 100vw" />
+            <Photo photo={PHOTOS.accra} sizes="(min-width: 900px) 40vw, 100vw" />
             <figcaption><MapPin aria-hidden="true" /> {location}</figcaption>
           </figure>
         </div>

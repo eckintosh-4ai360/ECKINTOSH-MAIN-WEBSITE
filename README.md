@@ -124,7 +124,7 @@ available.
 | engineers | X (@disruptxn) | https://unsplash.com/photos/kwzWjTnDPLk |
 | phone-user | Eckintosh (generated) | Custom studio e-commerce hero image |
 | shopper | Vitaly Gariev | https://unsplash.com/photos/pzrDjRo-qGs |
-| Mumford | Barnabas Lartey-Odoi Tetteh | https://unsplash.com/photos/5YdLNHzwux4 |
+| accra | Barnabas Lartey-Odoi Tetteh | https://unsplash.com/photos/5YdLNHzwux4 |
 | business | The Jopwell Collection | https://unsplash.com/photos/LJL7wx7PM3Y |
 | mobile-app | Tran Mau Tri Tam | https://unsplash.com/photos/QwAL909kTiY |
 | web-design | Tran Mau Tri Tam | https://unsplash.com/photos/h7v_38e3iGE |
