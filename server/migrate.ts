@@ -213,7 +213,7 @@ export async function initializeDatabase(): Promise<void> {
   }
 
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@eckintosh.local';
-  const adminPassword = process.env.ADMIN_PASSWORD || process.env.VITE_ADMIN_PASSWORD;
+  const adminPassword = process.env.ADMIN_PASSWORD;
 
   if (adminPassword) {
     const existing = await query<{ id: string }>('select id from admin_users where email = $1 limit 1', [adminEmail]);

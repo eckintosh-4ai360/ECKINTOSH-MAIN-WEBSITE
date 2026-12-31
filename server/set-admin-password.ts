@@ -8,6 +8,8 @@
  *
  *   npm run admin:set-password -- <email> <password>
  *
+ * Resetting a password also signs out every session opened with the old one.
+ *
  * With no arguments it falls back to ADMIN_EMAIL / ADMIN_PASSWORD. It reports
  * the database host it connected to, so a mismatch between local and
  * production credentials is visible rather than guessed at.
@@ -15,6 +17,8 @@
 import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import { pool, query } from './db';
+
+const MIN_PASSWORD_LENGTH = 12;
 
 function describeTarget(): string {
   const url = process.env.DATABASE_URL || process.env.POSTGRES_URL || '';
@@ -30,13 +34,17 @@ function describeTarget(): string {
 async function main() {
   const [emailArg, passwordArg] = process.argv.slice(2);
   const email = (emailArg || process.env.ADMIN_EMAIL || '').trim().toLowerCase();
-  const password = passwordArg || process.env.ADMIN_PASSWORD || process.env.VITE_ADMIN_PASSWORD || '';
+  const password = passwordArg || process.env.ADMIN_PASSWORD || '';
 
   if (!email || !password) {
     throw new Error(
       'Usage: npm run admin:set-password -- <email> <password>\n' +
         '(or set ADMIN_EMAIL and ADMIN_PASSWORD in the environment)'
     );
+  }
+
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    throw new Error(`Use a password of at least ${MIN_PASSWORD_LENGTH} characters.`);
   }
 
   console.log(`Database : ${describeTarget()}`);

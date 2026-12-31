@@ -1,6 +1,7 @@
 import type express from 'express';
 import { clientIp } from './clientIp';
 import { query } from './db';
+import { createIpLimiter } from './ipLimiter';
 import type { InquiryNotification } from './mailer';
 
 /**
@@ -55,22 +56,7 @@ export class InquiryRejected extends Error {
   }
 }
 
-const attemptsByIp = new Map<string, number[]>();
-
-function limitByIp(ip: string) {
-  const cutoff = Date.now() - HOUR_MS;
-  if (attemptsByIp.size > 1000) {
-    for (const [key, times] of attemptsByIp) {
-      if (times[times.length - 1] <= cutoff) attemptsByIp.delete(key);
-    }
-  }
-
-  const recent = (attemptsByIp.get(ip) || []).filter((time) => time > cutoff);
-  if (recent.length >= MAX_ATTEMPTS_PER_IP_PER_HOUR) {
-    throw new InquiryRejected(429, 'Too many requests from your connection. Please message us on WhatsApp instead.');
-  }
-  attemptsByIp.set(ip, [...recent, Date.now()]);
-}
+const allowInquiry = createIpLimiter(MAX_ATTEMPTS_PER_IP_PER_HOUR, HOUR_MS);
 
 function validate(inquiry: InquiryNotification) {
   if (!inquiry.fullName || !inquiry.phone || !inquiry.email) {
@@ -110,7 +96,9 @@ async function limitByContact(inquiry: InquiryNotification) {
 
 /** Throws `InquiryRejected` when a submission should not be saved. */
 export async function guardInquiry(req: express.Request, inquiry: InquiryNotification): Promise<void> {
-  limitByIp(clientIp(req));
+  if (!allowInquiry(clientIp(req))) {
+    throw new InquiryRejected(429, 'Too many requests from your connection. Please message us on WhatsApp instead.');
+  }
 
   // Hidden from people, so only a script fills it in. Answered with an error
   // rather than a fake success: if a browser ever autofills it, that person

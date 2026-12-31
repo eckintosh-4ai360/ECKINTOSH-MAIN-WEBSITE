@@ -34,6 +34,19 @@ src/
 server/                Express API, migrations and the content store
 ```
 
+### Security
+
+- **`JWT_SECRET` is required in production.** It signs the admin session. Without
+  it the public site still works, but admin sign-in answers 503. Generate one with
+  `openssl rand -hex 32` and set it in the host's environment variables.
+- `npm run admin:set-password` resets the admin password and signs out every
+  existing session.
+- Response headers live in `vercel.json`; Express reads the same list on any
+  other host.
+- `scripts/csp-plugin.ts` adds the Content-Security-Policy to the built page. A
+  new third-party script, font, API or embed has to be allowed there first, or
+  the browser will block it. The policy applies to builds only, not `npm run dev`.
+
 ### The system walkthroughs
 
 Each of the eight systems plays as a short product film: a `SystemViewer` walks

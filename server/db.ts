@@ -11,7 +11,8 @@ if (!connectionString) {
 
 export const pool = new Pool({
   connectionString,
-  ssl: { rejectUnauthorized: false },
+  // Used when the URL names no sslmode; an sslmode in the URL takes precedence.
+  ssl: { rejectUnauthorized: true },
   enableChannelBinding: true,
 } as pg.PoolConfig & { enableChannelBinding: boolean });
 

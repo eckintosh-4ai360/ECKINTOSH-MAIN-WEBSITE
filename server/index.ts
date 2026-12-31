@@ -4,14 +4,16 @@ import { fileURLToPath } from 'url';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
 import multer from 'multer';
 import { v2 as cloudinary } from 'cloudinary';
 import { waitUntil } from '@vercel/functions';
 import { DEFAULT_SITE_CONTENT, type CaseStudy, type SiteContent } from '../src/data/contentData';
 import { mergeSiteContent, stampContentVersion } from '../src/data/contentMerge';
+import { endAdminSession, requireAdmin, requireAuthConfigured, startAdminSession } from './adminSession';
+import { clientIp } from './clientIp';
 import { query } from './db';
 import { allowedAlerts, guardInquiry, InquiryRejected } from './inquiryGuard';
+import { createIpLimiter } from './ipLimiter';
 import { clearLoginAttempts, countLoginAttempt } from './loginGuard';
 import { caseStudyFromRow, initializeDatabase, normalizeCaseStudy, type CaseStudyRow } from './migrate';
 import {
@@ -22,6 +24,7 @@ import {
   toPublicSettings,
   type InquiryNotification,
 } from './mailer';
+import { blockCrossSiteWrites, handleErrors, neverCache, securityHeaders, UnsupportedMedia } from './requestGuards';
 import {
   loadSmsSettings,
   saveSmsSettings,
@@ -36,8 +39,12 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
-const jwtSecret = process.env.JWT_SECRET || 'development-only-change-this-secret';
-const cookieName = 'eckintosh_admin_session';
+// Compared against when no account matches, so a wrong email takes as long to
+// refuse as a wrong password and the two cannot be told apart by timing.
+const UNKNOWN_USER_HASH = '$2b$12$LDMm8cX72BsrqDPKkkf7Ze6w7lZ.dQ4nW5tHLn9/uqPMA7fpCag.y';
+
+// Generous on purpose: mobile networks put many people behind one address.
+const allowPageview = createIpLimiter(300, 60 * 60 * 1000);
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME || process.env.CLOUDINARY_NAME,
@@ -45,18 +52,22 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-app.use(express.json({ limit: '2mb' }));
+app.disable('x-powered-by');
+if (!process.env.VERCEL) app.use(securityHeaders);
+
+// Only the admin saves whole-site content. The public forms need far less.
+app.use('/api/admin', neverCache, blockCrossSiteWrites, express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '50kb' }));
 app.use(cookieParser());
 
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 100 * 1024 * 1024 },
+  limits: { fileSize: 100 * 1024 * 1024, files: 1 },
+  fileFilter: (_req, file, done) => {
+    if (/^(image|video)\//.test(file.mimetype)) done(null, true);
+    else done(new UnsupportedMedia('Only images and videos can be uploaded.'));
+  },
 });
-
-type AdminToken = {
-  sub: string;
-  email: string;
-};
 
 type AdminSearchScope = 'content' | 'projects' | 'inquiries' | 'media';
 
@@ -71,38 +82,6 @@ type AdminSearchResult = {
 
 function sendError(res: express.Response, status: number, message: string) {
   res.status(status).json({ error: message });
-}
-
-function signAdminCookie(res: express.Response, payload: AdminToken) {
-  const token = jwt.sign(payload, jwtSecret, { expiresIn: '7d' });
-  res.cookie(cookieName, token, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-    path: '/',
-  });
-}
-
-function clearAdminCookie(res: express.Response) {
-  res.clearCookie(cookieName, { path: '/' });
-}
-
-function requireAdmin(req: express.Request, res: express.Response, next: express.NextFunction) {
-  const token = req.cookies?.[cookieName];
-  if (!token) {
-    sendError(res, 401, 'Admin login required.');
-    return;
-  }
-
-  try {
-    const decoded = jwt.verify(token, jwtSecret) as AdminToken;
-    res.locals.admin = decoded;
-    next();
-  } catch {
-    clearAdminCookie(res);
-    sendError(res, 401, 'Admin session expired.');
-  }
 }
 
 function publicInquiryFromBody(body: Record<string, unknown>) {
@@ -444,6 +423,11 @@ app.post('/api/inquiries', async (req, res) => {
  */
 app.post('/api/analytics/event', async (req, res) => {
   try {
+    if (!allowPageview(clientIp(req))) {
+      res.status(204).end();
+      return;
+    }
+
     const path = String(req.body?.path || '').slice(0, 300) || '/';
     let referrer = '';
     const rawReferrer = String(req.body?.referrer || '');
@@ -532,10 +516,10 @@ app.get('/api/admin/search', requireAdmin, async (req, res) => {
   }
 });
 
-app.post('/api/admin/login', async (req, res) => {
+app.post('/api/admin/login', requireAuthConfigured, async (req, res) => {
   try {
-    const email = String(req.body.email || '').trim().toLowerCase();
-    const password = String(req.body.password || '');
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const password = String(req.body?.password || '');
 
     const waitMinutes = await countLoginAttempt(req);
     if (waitMinutes) {
@@ -549,14 +533,15 @@ app.post('/api/admin/login', async (req, res) => {
     );
 
     const user = result.rows[0];
-    if (!user || !(await bcrypt.compare(password, user.password_hash))) {
+    const passwordMatches = await bcrypt.compare(password, user?.password_hash || UNKNOWN_USER_HASH);
+    if (!user || !passwordMatches) {
       sendError(res, 401, 'Incorrect email or password.');
       return;
     }
 
     await clearLoginAttempts(req);
     const payload = { sub: user.id, email: user.email };
-    signAdminCookie(res, payload);
+    startAdminSession(res, payload, user.password_hash);
     res.json({ user: payload });
   } catch (error) {
     console.error(error);
@@ -565,7 +550,7 @@ app.post('/api/admin/login', async (req, res) => {
 });
 
 app.post('/api/admin/logout', (_req, res) => {
-  clearAdminCookie(res);
+  endAdminSession(res);
   res.json({ ok: true });
 });
 
@@ -800,5 +785,8 @@ if (process.env.VERCEL) {
       process.exit(1);
     });
 }
+
+// Registered last, after every route it covers.
+app.use(handleErrors);
 
 export default app;
