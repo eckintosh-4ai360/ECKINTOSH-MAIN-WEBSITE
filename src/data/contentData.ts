@@ -922,20 +922,20 @@ export const TESTIMONIALS = [
   {
     id: "test-1",
     quote: "Switching to Eckintosh School Management completely eliminated our end-of-term chaos. Parents can now pay fees directly via Mobile Money without standing in bank queues, and our teachers save nearly 20 hours every term compiling report cards.",
-    author: "Rev. Emmanuel Osei",
+    author: "Mr. Matthew Woode",
     role: "Head Administrator & Principal",
-    organization: "Grace Academy International",
-    location: "Accra, Ghana",
+    organization: "Christ The Saviour Academy",
+    location: "Mumford, Ghana",
     highlight: "94% fee collection efficiency achieved in Term 1"
   },
   {
     id: "test-2",
-    quote: "Eckintosh engineered our custom waste management platform from scratch. The clarity of their software architecture and their hands-on support in training our field staff made the transition effortless. They truly understand business operations.",
-    author: "Kwadwo Amankwah",
-    role: "Chief Operating Officer",
-    organization: "CleanConnect Systems",
-    location: "Greater Accra, Ghana",
-    highlight: "Optimized driver routes by 38%"
+    quote: "Eckintosh has made managing our daily pharmacy sales so much easier. I can record each sale, keep track of stock, and see the day's total clearly without going through piles of paperwork. Closing the day's accounts is now simpler, giving me more time to serve my customers. Their support has been excellent.",
+    author: "Mr. Mesharck Paintsil",
+    role: "Pharmacy Operator",
+    organization: "Pharmacy",
+    location: "Mumford, Ghana",
+    highlight: "Easier daily sales tracking and end-of-day accounts"
   },
   {
     id: "test-3",
