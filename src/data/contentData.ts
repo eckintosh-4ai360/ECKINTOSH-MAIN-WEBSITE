@@ -99,7 +99,7 @@ export const TRUST_STATS = [
   { value: "8+", label: "Systems Shipped", sub: "Production platforms we own and maintain", highlight: true },
   { value: "1,000+", label: "People Served Daily", sub: "Students, staff, patients, shoppers & clients", highlight: false },
   { value: "8", label: "Industries Supported", sub: "Education, Health, Retail, HR, Beauty & more", highlight: false },
-  { value: "Ghana", label: "Built in Africa", sub: "Mumford", highlight: true }
+  { value: "Ghana", label: "Built in Africa", sub: "Accra", highlight: true }
 ];
 
 export const SERVICES: Service[] = [
@@ -925,7 +925,7 @@ export const TESTIMONIALS = [
     author: "Rev. Emmanuel Osei",
     role: "Head Administrator & Principal",
     organization: "Grace Academy International",
-    location: "Mumford, Ghana",
+    location: "Accra, Ghana",
     highlight: "94% fee collection efficiency achieved in Term 1"
   },
   {
@@ -934,7 +934,7 @@ export const TESTIMONIALS = [
     author: "Kwadwo Amankwah",
     role: "Chief Operating Officer",
     organization: "CleanConnect Systems",
-    location: "Greater Mumford, Ghana",
+    location: "Greater Accra, Ghana",
     highlight: "Optimized driver routes by 38%"
   },
   {
@@ -1198,7 +1198,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     title: 'Technology built for real-world impact',
     description: 'Grounded in genuine operational deployment, verified performance, and continuous iteration.',
     stats: TRUST_STATS,
-    footnote: 'Headquartered in Mumford, Ghana - Engineering systems for West Africa and global scale',
+    footnote: 'Headquartered in Accra, Ghana - Engineering systems for West Africa and global scale',
     policy: 'Transparent metrics policy: No inflated numbers.',
   },
   services: {
@@ -1281,14 +1281,14 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     whatsappUrl: 'https://wa.me/233531152121',
     contactCards: [
       { iconName: 'PhoneCall', label: 'Direct Call: 053 115 2121' },
-      { iconName: 'MapPin', label: 'Engineering Hub: Mumford, Ghana' },
+      { iconName: 'MapPin', label: 'Engineering Hub: Accra, Ghana' },
       { iconName: 'ShieldCheck', label: 'Response Time: < 2 Hours' },
     ],
   },
   footer: {
     description:
-      'Custom software, mobile apps and business systems from Mumford, Ghana.',
-    statusLine: 'All Systems Operational - Mumford Engineering Hub',
+      'Custom software, mobile apps and business systems from Accra, Ghana.',
+    statusLine: 'All Systems Operational - Accra Engineering Hub',
     companyLinks: [
       { label: 'About', href: '#why-us' },
       { label: 'Services', href: '#services' },
@@ -1313,7 +1313,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     whatsappUrl: 'https://wa.me/233531152121',
     directConnectLabel: 'Direct Connect',
     directConnectTopic: 'General Connect',
-    locationLabel: 'Mumford, Ghana',
+    locationLabel: 'Accra, Ghana',
   },
   planner: {
     eyebrow: 'Project Planner & Quote',
@@ -1335,6 +1335,6 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     whatsappNumber: '233531152121',
     successTitle: 'Inquiry Received!',
     successDescription:
-      'Our lead software architect in Mumford will review your requirements and reach out within 2 hours.',
+      'Our lead software architect in Accra will review your requirements and reach out within 2 hours.',
   },
 };

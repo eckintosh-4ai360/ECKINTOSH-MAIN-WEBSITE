@@ -205,6 +205,19 @@ function refreshText<T extends object>(section: T, defaults: T, previous: Partia
   }
 }
 
+/** The studio was briefly listed as Mumford. Saved records still carry it. */
+function refreshLocation(content: SiteContent) {
+  refreshText(content.trustBar, DEFAULT_SITE_CONTENT.trustBar, {
+    footnote: "Headquartered in Mumford, Ghana - Engineering systems for West Africa and global scale",
+  });
+  refreshText(content.footer, DEFAULT_SITE_CONTENT.footer, {
+    locationLabel: "Mumford, Ghana",
+  });
+  content.trustBar.stats = content.trustBar.stats.map((stat) =>
+    stat.sub === "Mumford" ? { ...stat, sub: "Accra" } : stat
+  );
+}
+
 function refreshLandingCopy(content: SiteContent) {
   if (
     (content.hero.title === "Eckintosh builds technology that makes" && content.hero.highlight === "complexity simple.") ||
@@ -220,7 +233,7 @@ function refreshLandingCopy(content: SiteContent) {
     secondaryCtaLabel: "Explore Systems",
   });
   refreshText(content.hero, DEFAULT_SITE_CONTENT.hero, {
-    eyebrow: "Mumford · Mumford, Ghana",
+    eyebrow: "Intelligent Digital Engineering",
   });
   refreshText(content.services, DEFAULT_SITE_CONTENT.services, {
     eyebrow: "What We Do",
@@ -265,6 +278,7 @@ export function mergeSiteContent(stored: unknown): SiteContent {
   const keepStoredArrays = stored.contentVersion === CONTENT_VERSION;
   const merged = merge(DEFAULT_SITE_CONTENT, stored, keepStoredArrays) as SiteContent;
   refreshLandingCopy(merged);
+  refreshLocation(merged);
   if (refreshDefaultServices) {
     merged.services.items = DEFAULT_SITE_CONTENT.services.items;
   }
