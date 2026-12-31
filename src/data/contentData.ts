@@ -1281,6 +1281,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     whatsappUrl: 'https://wa.me/233531152121',
     contactCards: [
       { iconName: 'PhoneCall', label: 'Direct Call: 053 115 2121' },
+      { iconName: 'Mail', label: 'Email: eckintosh@gmail.com' },
       { iconName: 'MapPin', label: 'Engineering Hub: Accra, Ghana' },
       { iconName: 'ShieldCheck', label: 'Response Time: < 2 Hours' },
     ],
